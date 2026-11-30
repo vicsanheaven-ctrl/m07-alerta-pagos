@@ -390,30 +390,6 @@
     details[open] summary::after { content: "−"; }
     details p { color: var(--muted); margin-top: 12px; font-size: 0.95rem; }
 
-    /* Ecosistema de Microapps */
-    .eco-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .eco-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
-    .eco-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .eco-card h4 { font-size: 1rem; margin-bottom: 6px; color: var(--text); }
-    .eco-card p { font-size: 0.86rem; color: var(--muted); }
-
-    .eco-cta {
-      text-align: center;
-      margin-top: 28px;
-    }
-
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -430,7 +406,6 @@
     <div class="container nav">
       <a href="#" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <!-- Ícono AvisoPago: Onda sonora + signo pesos -->
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2v20" />
             <path d="M15.5 6.5c0-1.6-1.6-2.5-3.5-2.5S8.5 5 8.5 6.8c0 3.7 7 2.4 7 6.4 0 1.8-1.6 2.8-3.5 2.8s-3.5-1-3.5-2.6" />
@@ -551,14 +526,14 @@
     <!-- 5. PLANES Y PAGO DIRECTO WOMPI -->
     <section id="planes">
       <div class="container">
-        <h2 class="section-title">Protege tu caja desde $990 pesos al día</h2>
+        <h2 class="section-title">Protege tu caja desde $1.160 pesos al día</h2>
         <p class="section-sub">Paga en línea de forma segura con Wompi (Nequi, PSE, Bancolombia o tarjeta) y activa tu negocio hoy mismo.</p>
 
         <div class="pricing-grid">
           <div class="price-card">
             <div>
               <h3>Plan Mensual</h3>
-              <div class="price-amount">$29.900 <span style="font-size:1rem;color:var(--muted);">COP</span></div>
+              <div class="price-amount">$40.000 <span style="font-size:1rem;color:var(--muted);">COP</span></div>
               <div class="price-period">Por 30 días • Sin contratos ni permanencia</div>
               <ul class="features">
                 <li>Monitor de caja en tiempo real con sonido y voz</li>
@@ -567,23 +542,23 @@
                 <li>Activación guiada por WhatsApp en 5 minutos</li>
               </ul>
             </div>
-            <a id="btn-plan-mensual" href="#" class="btn btn-secondary" target="_blank" rel="noopener">Pagar Plan Mensual con Wompi</a>
+            <a id="btn-plan-mensual" href="https://checkout.wompi.co/l/XnIMPa" class="btn btn-secondary" target="_blank" rel="noopener">Pagar Plan Mensual con Wompi</a>
           </div>
 
           <div class="price-card featured">
-            <span class="tag-save">Ahorras $10.700</span>
+            <span class="tag-save">Ahorras $15.000</span>
             <div>
               <h3>Plan Trimestral</h3>
-              <div class="price-amount">$79.000 <span style="font-size:1rem;color:var(--muted);">COP</span></div>
+              <div class="price-amount">$105.000 <span style="font-size:1rem;color:var(--muted);">COP</span></div>
               <div class="price-period">Por 90 días • Ideal para comercios activos</div>
               <ul class="features">
                 <li>Todo lo incluido en el Plan Mensual</li>
                 <li>Activación prioritaria y soporte preferente</li>
                 <li>Soporte para múltiples pantallas en el local</li>
-                <li>Renovación automática sin interrupciones</li>
+                <li>Renovación sin interrupciones</li>
               </ul>
             </div>
-            <a id="btn-plan-trimestral" href="#" class="btn btn-primary" target="_blank" rel="noopener">Pagar Plan Trimestral con Wompi</a>
+            <a id="btn-plan-trimestral" href="https://checkout.wompi.co/l/jdrf0g" class="btn btn-primary" target="_blank" rel="noopener">Pagar Plan Trimestral con Wompi</a>
           </div>
         </div>
 
@@ -612,35 +587,6 @@
         </div>
       </div>
     </section>
-
-    <!-- 7. ECOSISTEMA: MÁS APPS PARA TU NEGOCIO -->
-    <section id="mas-apps">
-      <div class="container">
-        <h2 class="section-title">Más soluciones prácticas para hacer crecer tu negocio</h2>
-        <p class="section-sub">AvisoPago hace parte de nuestro ecosistema de microapps diseñadas para comercios, emprendedores y negocios locales.</p>
-        <div class="eco-grid">
-          <div class="eco-card">
-            <h4>Control de Gastos e Ingresos</h4>
-            <p>Lleva el flujo diario de dinero personal o de tu negocio en segundos desde el celular.</p>
-          </div>
-          <div class="eco-card">
-            <h4>ModistApp</h4>
-            <p>Control de órdenes, medidas, entregas y avisos automáticos por WhatsApp para talleres de modistería.</p>
-          </div>
-          <div class="eco-card">
-            <h4>CoachFitPRO</h4>
-            <p>Asistente inteligente de rutinas, seguimiento y control para gimnasios y entrenamiento.</p>
-          </div>
-          <div class="eco-card">
-            <h4>Gestión para Negocios Locales</h4>
-            <p>Soluciones a medida para barberías, lavaderos, veterinarias y spas de uñas.</p>
-          </div>
-        </div>
-        <div class="eco-cta">
-          <a id="btn-catalogo" href="#" class="btn btn-secondary" target="_blank" rel="noopener">Conocer todas nuestras microapps →</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -650,18 +596,11 @@
   </footer>
 
   <script>
-    // === CONFIGURACIÓN RÁPIDA (Actualiza estos 4 enlaces antes de publicar) ===
-    const CONFIG = {
-      wompiMensual: "https://vicsanheaven-ctrl.github.io/m07-alerta-pagos/pagar.html?plan=mensual",
-      wompiTrimestral: "https://vicsanheaven-ctrl.github.io/m07-alerta-pagos/pagar.html?plan=trimestral",
-      whatsapp: "https://wa.me/573143956205?text=Hola%2C%20quiero%20activar%20AvisoPago%20en%20mi%20negocio",
-      catalogoApps: "https://wa.me/573143956205?text=Hola%2C%20quiero%20conocer%20todas%20las%20microapps%20disponibles"
-    };
+    // === REEMPLAZA 573000000000 POR TU WHATSAPP REAL (con 57, sin + ni espacios) ===
+    const WHATSAPP_NUMERO = "573143956205";
 
-    document.getElementById("btn-plan-mensual").href = CONFIG.wompiMensual;
-    document.getElementById("btn-plan-trimestral").href = CONFIG.wompiTrimestral;
-    document.getElementById("link-whatsapp").href = CONFIG.whatsapp;
-    document.getElementById("btn-catalogo").href = CONFIG.catalogoApps;
+    document.getElementById("link-whatsapp").href =
+      `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent("Hola, tengo una duda antes de activar AvisoPago en mi negocio.")}`;
   </script>
 </body>
 </html>
