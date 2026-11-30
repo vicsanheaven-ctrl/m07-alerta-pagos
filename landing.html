@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AvisoPago — Escucha cada pago al instante</title>
+  <meta name="description" content="Deja de pedir pantallazos. AvisoPago anuncia en voz alta cada transferencia real de Nequi, Daviplata y Bancolombia en menos de 2 segundos." />
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #111827;
+      --surface-light: #1E293B;
+      --border: #1F2937;
+      --primary: #10B981;
+      --primary-bright: #22C55E;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #052E16;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover { background: var(--primary-bright); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--primary-bright);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 span { color: var(--primary-bright); }
+
+    .hero p {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #052E16;
+    }
+
+    .btn-primary:hover { background: var(--primary-bright); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #334155;
+    }
+
+    .btn-secondary:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Demo Visual Card */
+    .demo-card {
+      margin: 44px auto 0;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: left;
+    }
+
+    .demo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .dot-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-bright);
+      font-weight: 700;
+    }
+
+    .dot-live::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-bright);
+      box-shadow: 0 0 10px var(--primary-bright);
+    }
+
+    .demo-amount {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary-bright);
+      letter-spacing: -0.02em;
+    }
+
+    .demo-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .demo-voice {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      color: #D1FAE5;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section.alt { background: #0B1222; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.55rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .step-num {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary-bright);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .tag-save {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--primary);
+      color: #052E16;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .price-amount {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 12px 0 4px;
+    }
+
+    .price-period { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+    .features {
+      list-style: none;
+      margin-bottom: 26px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .features li {
+      font-size: 0.94rem;
+      color: #E2E8F0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .features li::before {
+      content: "✓";
+      color: var(--primary-bright);
+      font-weight: 800;
+    }
+
+    .wompi-note {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 740px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after { content: "+"; color: var(--primary-bright); font-size: 1.25rem; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); margin-top: 12px; font-size: 0.95rem; }
+
+    /* Ecosistema de Microapps */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .eco-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .eco-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .eco-card h4 { font-size: 1rem; margin-bottom: 6px; color: var(--text); }
+    .eco-card p { font-size: 0.86rem; color: var(--muted); }
+
+    .eco-cta {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <!-- Ícono AvisoPago: Onda sonora + signo pesos -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20" />
+            <path d="M15.5 6.5c0-1.6-1.6-2.5-3.5-2.5S8.5 5 8.5 6.8c0 3.7 7 2.4 7 6.4 0 1.8-1.6 2.8-3.5 2.8s-3.5-1-3.5-2.6" />
+            <path d="M4.5 9a5 5 0 0 0 0 6" opacity="0.85" />
+            <path d="M19.5 9a5 5 0 0 1 0 6" opacity="0.85" />
+          </svg>
+        </span>
+        AvisoPago
+      </a>
+      <a href="#planes" class="nav-cta">Activar ahora</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Nequi • Daviplata • Bancolombia</div>
+        <h1>Deja de pedir pantallazos. <span>Escucha cada pago</span> en tu caja al instante.</h1>
+        <p><strong>AvisoPago</strong> anuncia en voz alta cada transferencia real apenas entra al celular del dueño, evitando estafas con comprobantes falsos y agilizando la fila en tu mostrador.</p>
+
+        <div class="hero-actions">
+          <a href="#planes" class="btn btn-primary">Activar AvisoPago en mi negocio</a>
+          <a href="#como-funciona" class="btn btn-secondary">Ver cómo funciona</a>
+        </div>
+
+        <div class="trust-bar">
+          <span>✓ Sin datáfonos</span>
+          <span>✓ Sin compartir claves bancarias</span>
+          <span>✓ Funciona en PC, tablet o celular</span>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-top">
+            <span class="dot-live">MONITOR DE CAJA ACTIVO</span>
+            <span>Hace 2 segundos</span>
+          </div>
+          <div class="demo-amount">+ $45.000 COP</div>
+          <div class="demo-meta">Nequi • Transferencia verificada automáticamente</div>
+          <div class="demo-voice">🔊 "Pago recibido por cuarenta y cinco mil pesos"</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EL PROBLEMA -->
+    <section class="alt">
+      <div class="container">
+        <h2 class="section-title">¿Cuánto dinero pierdes por confiar en un pantallazo?</h2>
+        <p class="section-sub">En horas pico, validar transferencias a ojo o por WhatsApp cuesta ventas y abre la puerta al fraude.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Comprobantes editados</h3>
+            <p>Hoy cualquiera falsifica un recibo de Nequi o Daviplata en segundos mientras hay fila esperando en tu caja.</p>
+          </div>
+          <div class="card">
+            <h3>Dependencia del dueño</h3>
+            <p>Si el dueño no está en el local, el cajero debe llamarlo o escribirle por cada cliente que paga por transferencia.</p>
+          </div>
+          <div class="card">
+            <h3>Filas lentas y fricción</h3>
+            <p>Pedir el celular del cliente o esperar a que "llegue el mensaje" retrasa la atención y genera desconfianza.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CÓMO FUNCIONA -->
+    <section id="como-funciona">
+      <div class="container">
+        <h2 class="section-title">Así protege AvisoPago cada venta en 3 pasos</h2>
+        <p class="section-sub">Sin instalaciones complejas ni equipos costosos. En 5 minutos queda sonando en tu negocio.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>El cliente transfiere</h3>
+            <p>Paga normal a tu Nequi, Daviplata o Bancolombia usando tu llave o código QR de siempre.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Detección automática</h3>
+            <p>El puente lee únicamente la notificación real de ingreso en tu Android, sin tocar tu app ni pedir claves.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Anuncio en voz alta</h3>
+            <p>En menos de 2 segundos, la pantalla del mostrador ilumina el valor exacto y lo anuncia por voz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BENEFICIOS -->
+    <section class="alt">
+      <div class="container">
+        <h2 class="section-title">Diseñado para la realidad del comercio diario</h2>
+        <p class="section-sub">Simple para tus empleados, seguro para tu dinero.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Cero fraudes en mostrador</h3>
+            <p>Regla clara para tu equipo: si no sonó en AvisoPago, el dinero no ha entrado.</p>
+          </div>
+          <div class="card">
+            <h3>Privacidad total de tus cuentas</h3>
+            <p>Tus empleados ven y escuchan solo los pagos entrantes, nunca tu saldo ni tus apps bancarias.</p>
+          </div>
+          <div class="card">
+            <h3>Historial limpio para cierre de caja</h3>
+            <p>Revisa al final del día cuánto ingresó por transferencias sin sumar pantallazos uno por uno.</p>
+          </div>
+          <div class="card">
+            <h3>Funciona en cualquier pantalla</h3>
+            <p>Ábrelo en el computador de caja, una tablet vieja o un celular dedicado en el mostrador.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PLANES Y PAGO DIRECTO WOMPI -->
+    <section id="planes">
+      <div class="container">
+        <h2 class="section-title">Protege tu caja desde $990 pesos al día</h2>
+        <p class="section-sub">Paga en línea de forma segura con Wompi (Nequi, PSE, Bancolombia o tarjeta) y activa tu negocio hoy mismo.</p>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <h3>Plan Mensual</h3>
+              <div class="price-amount">$29.900 <span style="font-size:1rem;color:var(--muted);">COP</span></div>
+              <div class="price-period">Por 30 días • Sin contratos ni permanencia</div>
+              <ul class="features">
+                <li>Monitor de caja en tiempo real con sonido y voz</li>
+                <li>Compatible con Nequi, Daviplata y Bancolombia</li>
+                <li>Historial diario de transferencias</li>
+                <li>Activación guiada por WhatsApp en 5 minutos</li>
+              </ul>
+            </div>
+            <a id="btn-plan-mensual" href="#" class="btn btn-secondary" target="_blank" rel="noopener">Pagar Plan Mensual con Wompi</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="tag-save">Ahorras $10.700</span>
+            <div>
+              <h3>Plan Trimestral</h3>
+              <div class="price-amount">$79.000 <span style="font-size:1rem;color:var(--muted);">COP</span></div>
+              <div class="price-period">Por 90 días • Ideal para comercios activos</div>
+              <ul class="features">
+                <li>Todo lo incluido en el Plan Mensual</li>
+                <li>Activación prioritaria y soporte preferente</li>
+                <li>Soporte para múltiples pantallas en el local</li>
+                <li>Renovación automática sin interrupciones</li>
+              </ul>
+            </div>
+            <a id="btn-plan-trimestral" href="#" class="btn btn-primary" target="_blank" rel="noopener">Pagar Plan Trimestral con Wompi</a>
+          </div>
+        </div>
+
+        <p class="wompi-note">🔒 Pagos procesados con seguridad por <strong>Wompi Bancolombia</strong>. ¿Dudas antes de pagar? <a id="link-whatsapp" href="#" target="_blank" rel="noopener" style="color:var(--primary-bright);text-decoration:underline;">Escríbenos por WhatsApp</a>.</p>
+      </div>
+    </section>
+
+    <!-- 6. PREGUNTAS FRECUENTES -->
+    <section class="alt">
+      <div class="container">
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <p class="section-sub">Todo claro antes de activar tu monitor.</p>
+        <div class="faq-list">
+          <details>
+            <summary>¿Tengo que dar las claves de mi banco o Nequi?</summary>
+            <p>No. AvisoPago nunca pide usuarios, contraseñas ni acceso a tus cuentas. Solo lee la notificación push que llega a tu celular Android cuando recibes dinero.</p>
+          </details>
+          <details>
+            <summary>¿Funciona si el dueño no está en el local?</summary>
+            <p>Sí. El celular del dueño puede estar en cualquier lugar con internet y el anuncio sonará al instante en la pantalla del negocio.</p>
+          </details>
+          <details>
+            <summary>¿Qué necesito para empezar?</summary>
+            <p>Un celular Android donde recibas las notificaciones de tus pagos y cualquier pantalla con navegador (PC, tablet o celular) en el mostrador.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ECOSISTEMA: MÁS APPS PARA TU NEGOCIO -->
+    <section id="mas-apps">
+      <div class="container">
+        <h2 class="section-title">Más soluciones prácticas para hacer crecer tu negocio</h2>
+        <p class="section-sub">AvisoPago hace parte de nuestro ecosistema de microapps diseñadas para comercios, emprendedores y negocios locales.</p>
+        <div class="eco-grid">
+          <div class="eco-card">
+            <h4>Control de Gastos e Ingresos</h4>
+            <p>Lleva el flujo diario de dinero personal o de tu negocio en segundos desde el celular.</p>
+          </div>
+          <div class="eco-card">
+            <h4>ModistApp</h4>
+            <p>Control de órdenes, medidas, entregas y avisos automáticos por WhatsApp para talleres de modistería.</p>
+          </div>
+          <div class="eco-card">
+            <h4>CoachFitPRO</h4>
+            <p>Asistente inteligente de rutinas, seguimiento y control para gimnasios y entrenamiento.</p>
+          </div>
+          <div class="eco-card">
+            <h4>Gestión para Negocios Locales</h4>
+            <p>Soluciones a medida para barberías, lavaderos, veterinarias y spas de uñas.</p>
+          </div>
+        </div>
+        <div class="eco-cta">
+          <a id="btn-catalogo" href="#" class="btn btn-secondary" target="_blank" rel="noopener">Conocer todas nuestras microapps →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>AvisoPago</strong> — Escucha cada pago al instante. Cero comprobantes falsos.</p>
+    </div>
+  </footer>
+
+  <script>
+    // === CONFIGURACIÓN RÁPIDA (Actualiza estos 4 enlaces antes de publicar) ===
+    const CONFIG = {
+      wompiMensual: "https://vicsanheaven-ctrl.github.io/m07-alerta-pagos/pagar.html?plan=mensual",
+      wompiTrimestral: "https://vicsanheaven-ctrl.github.io/m07-alerta-pagos/pagar.html?plan=trimestral",
+      whatsapp: "https://wa.me/573143956205?text=Hola%2C%20quiero%20activar%20AvisoPago%20en%20mi%20negocio",
+      catalogoApps: "https://wa.me/573143956205?text=Hola%2C%20quiero%20conocer%20todas%20las%20microapps%20disponibles"
+    };
+
+    document.getElementById("btn-plan-mensual").href = CONFIG.wompiMensual;
+    document.getElementById("btn-plan-trimestral").href = CONFIG.wompiTrimestral;
+    document.getElementById("link-whatsapp").href = CONFIG.whatsapp;
+    document.getElementById("btn-catalogo").href = CONFIG.catalogoApps;
+  </script>
+</body>
+</html>
