@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio Video 9:16 — AvisoPago</title>
+  <title>Estudio Video 9:16 (2 en 1) — AvisoPago</title>
   <style>
     :root {
       --bg: #0F172A;
@@ -28,13 +28,39 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      gap: 16px;
+      gap: 14px;
+    }
+
+    /* Selector de modo (fuera del marco 9:16 para que no salga en el video) */
+    .mode-switcher {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .mode-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--primary-bright);
+      border-color: var(--primary-bright);
     }
 
     /* Marco vertical 9:16 exacto para grabar */
     .phone-frame {
       position: relative;
-      height: min(84vh, 720px);
+      height: min(78vh, 690px);
       aspect-ratio: 9 / 16;
       background: radial-gradient(circle at top, #162447 0%, var(--bg) 58%, #090E1A 100%);
       border: 2px solid #26334D;
@@ -44,10 +70,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 26px 22px;
+      padding: 24px 20px;
     }
 
-    /* Barra superior fija de marca */
     .top-brand {
       display: flex;
       align-items: center;
@@ -60,12 +85,12 @@
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .brand-icon {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid rgba(16, 185, 129, 0.4);
@@ -74,19 +99,18 @@
     }
 
     .rec-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--primary-bright);
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
     }
 
-    /* Escenas */
     .scene {
       position: absolute;
-      inset: 72px 22px 46px 22px;
+      inset: 68px 20px 42px 20px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -105,12 +129,12 @@
 
     .tag-alert {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .tag-danger {
@@ -126,40 +150,40 @@
     }
 
     .headline {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 900;
       line-height: 1.15;
       letter-spacing: -0.02em;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .headline span.green { color: var(--primary-bright); }
     .headline span.red { color: #F87171; }
 
-    /* Mockup comprobante falso (Escena 1) */
-    .fake-receipt {
+    /* Tarjetas comunes */
+    .info-card {
       width: 100%;
       background: var(--surface);
-      border: 1px solid #334155;
+      border: 1px solid #26334D;
       border-radius: 16px;
-      padding: 18px;
-      position: relative;
-      margin-top: 6px;
+      padding: 16px;
+      text-align: left;
     }
 
     .fake-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 8px;
     }
 
     .fake-amount {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: #E2E8F0;
       margin: 6px 0;
+      text-align: center;
     }
 
     .stamp-fake {
@@ -169,19 +193,19 @@
       color: #FCA5A5;
       background: rgba(239, 68, 68, 0.14);
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       padding: 6px 14px;
       border-radius: 8px;
       transform: rotate(-3deg);
     }
 
-    /* Monitor vivo (Escena 2) */
+    /* Monitor vivo */
     .live-box {
       width: 100%;
       background: var(--surface);
       border: 2px solid var(--primary-bright);
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 18px 14px;
       box-shadow: 0 0 35px rgba(34, 197, 94, 0.25);
       animation: pulseGlow 1.6s infinite;
     }
@@ -192,24 +216,24 @@
     }
 
     .live-status {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--primary-bright);
       letter-spacing: 0.05em;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .live-money {
-      font-size: 2.25rem;
+      font-size: 2.1rem;
       font-weight: 900;
       color: var(--primary-bright);
       line-height: 1.1;
     }
 
     .live-bank {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .bars {
@@ -217,8 +241,8 @@
       justify-content: center;
       align-items: flex-end;
       gap: 5px;
-      height: 26px;
-      margin: 14px 0 10px;
+      height: 24px;
+      margin: 12px 0 8px;
     }
 
     .bars span {
@@ -235,23 +259,23 @@
 
     @keyframes wave {
       0%, 100% { height: 7px; }
-      50% { height: 26px; }
+      50% { height: 24px; }
     }
 
     .voice-bubble {
       background: rgba(16, 185, 129, 0.14);
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
+      padding: 8px 10px;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #D1FAE5;
     }
 
-    /* Checklist (Escena 3) */
+    /* Checklist / Pasos animados */
     .check-stack {
       width: 100%;
       display: grid;
-      gap: 12px;
+      gap: 11px;
       text-align: left;
     }
 
@@ -260,12 +284,20 @@
       border: 1px solid #26334D;
       border-left: 4px solid var(--primary-bright);
       border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.95rem;
+      padding: 12px 14px;
+      font-size: 0.88rem;
       font-weight: 700;
       opacity: 0;
       transform: translateX(-14px);
       transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .check-item small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 3px;
+      font-size: 0.78rem;
     }
 
     .check-item.show {
@@ -273,24 +305,79 @@
       transform: translateX(0);
     }
 
-    /* Oferta final (Escena 4) */
+    /* Flujo visual Modo 2 */
+    .flow-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid #26334D;
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .flow-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary-bright);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .flow-card h4 { font-size: 0.92rem; margin-bottom: 2px; }
+    .flow-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+
+    .flow-arrow {
+      color: var(--primary-bright);
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .history-mini {
+      width: 100%;
+      margin-top: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #1F2937;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      color: #CBD5E1;
+    }
+
+    .history-row strong { color: var(--primary-bright); }
+
+    /* Oferta final */
     .offer-card {
       width: 100%;
       background: var(--surface);
       border: 1.5px solid var(--primary);
       border-radius: 18px;
-      padding: 20px 16px;
-      margin-bottom: 16px;
+      padding: 18px 14px;
+      margin-bottom: 14px;
     }
 
     .offer-price {
-      font-size: 2.1rem;
+      font-size: 1.95rem;
       font-weight: 900;
       color: var(--primary-bright);
     }
 
     .offer-sub {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-top: 4px;
     }
@@ -300,8 +387,8 @@
       background: var(--primary-bright);
       color: #052E16;
       font-weight: 900;
-      font-size: 1.05rem;
-      padding: 15px;
+      font-size: 1rem;
+      padding: 14px;
       border-radius: 14px;
       animation: bounceCta 1.2s infinite;
     }
@@ -311,7 +398,6 @@
       50% { transform: scale(1.04); }
     }
 
-    /* Barra de progreso inferior */
     .progress-wrap {
       width: 100%;
       height: 5px;
@@ -327,7 +413,6 @@
       background: var(--primary-bright);
     }
 
-    /* Pantalla inicial / cuenta regresiva */
     .overlay {
       position: absolute;
       inset: 0;
@@ -349,8 +434,8 @@
       color: #052E16;
       border: none;
       border-radius: 14px;
-      padding: 16px 24px;
-      font-size: 1rem;
+      padding: 15px 22px;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -361,14 +446,14 @@
       color: var(--primary-bright);
     }
 
-    /* Panel externo de guion (fuera del marco 9:16) */
+    /* Panel de guion */
     .script-panel {
-      width: min(94vw, 520px);
+      width: min(94vw, 540px);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 16px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -379,6 +464,7 @@
       margin-bottom: 8px;
       color: var(--text);
       font-weight: 700;
+      gap: 10px;
     }
 
     .btn-copy {
@@ -390,16 +476,23 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
 
+  <!-- SELECTOR DE MODO (FUERA DEL MARCO QUE GRABAS) -->
+  <div class="mode-switcher">
+    <button class="mode-btn active" id="btn-mode-ad" onclick="setMode('ad')">🔥 Modo 1: Video Anuncio (28s)</button>
+    <button class="mode-btn" id="btn-mode-howto" onclick="setMode('howto')">⚙️ Modo 2: Cómo Funciona (35s)</button>
+  </div>
+
   <div class="phone-frame" id="stage">
     <div class="top-brand">
       <div class="brand-pill">
         <span class="brand-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2v20" />
             <path d="M15.5 6.5c0-1.6-1.6-2.5-3.5-2.5S8.5 5 8.5 6.8c0 3.7 7 2.4 7 6.4 0 1.8-1.6 2.8-3.5 2.8s-3.5-1-3.5-2.6" />
             <path d="M4.5 9a5 5 0 0 0 0 6" />
@@ -411,11 +504,11 @@
       <span class="rec-badge">Nequi • Daviplata • Bancolombia</span>
     </div>
 
-    <!-- ESCENA 1 (0s - 5.5s) -->
-    <div class="scene" id="scene-1">
+    <!-- ================= MODO 1: VIDEO ANUNCIO (28s) ================= -->
+    <div class="scene" id="ad-1">
       <span class="tag-alert tag-danger">⚠️ ALERTA EN TU MOSTRADOR</span>
       <h1 class="headline">¿Sigues confiando en <span class="red">pantallazos</span> de Nequi?</h1>
-      <div class="fake-receipt">
+      <div class="info-card" style="text-align:center;">
         <div class="fake-row"><span>Comprobante recibido</span><span>Hoy</span></div>
         <div class="fake-amount">$85.000 COP</div>
         <div class="fake-row"><span>Referencia</span><span>#9948120</span></div>
@@ -423,81 +516,164 @@
       </div>
     </div>
 
-    <!-- ESCENA 2 (5.5s - 16.5s) -->
-    <div class="scene" id="scene-2">
+    <div class="scene" id="ad-2">
       <span class="tag-alert tag-green">VERIFICACIÓN EN 2 SEGUNDOS</span>
       <h2 class="headline">Si <span class="green">no suena</span>,<br>no entró la plata.</h2>
       <div class="live-box">
         <div class="live-status">● PAGO REAL DETECTADO</div>
         <div class="live-money">+ $45.000 COP</div>
         <div class="live-bank">Nequi • Transferencia verificada</div>
-        <div class="bars">
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
+        <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
         <div class="voice-bubble">🔊 "Pago recibido por cuarenta y cinco mil pesos"</div>
       </div>
     </div>
 
-    <!-- ESCENA 3 (16.5s - 22.5s) -->
-    <div class="scene" id="scene-3">
+    <div class="scene" id="ad-3">
       <span class="tag-alert tag-green">CERO FRICCIÓN EN CAJA</span>
       <h2 class="headline">Cobra rápido y <span class="green">sin riesgos</span></h2>
       <div class="check-stack">
-        <div class="check-item" id="chk-1">✓ Sin datáfonos ni equipos costosos</div>
-        <div class="check-item" id="chk-2">✓ Sin compartir claves bancarias</div>
-        <div class="check-item" id="chk-3">✓ Tus empleados confirman sin ver tu saldo</div>
+        <div class="check-item" id="ad-chk-1">✓ Sin datáfonos ni equipos costosos</div>
+        <div class="check-item" id="ad-chk-2">✓ Sin compartir claves bancarias</div>
+        <div class="check-item" id="ad-chk-3">✓ Tus empleados confirman sin ver tu saldo</div>
       </div>
     </div>
 
-    <!-- ESCENA 4 (22.5s - 28s) -->
-    <div class="scene" id="scene-4">
+    <div class="scene" id="ad-4">
       <span class="tag-alert tag-green">ACTIVACIÓN EN 5 MINUTOS</span>
       <h2 class="headline">Protege tu caja <span class="green">hoy mismo</span></h2>
       <div class="offer-card">
         <div class="offer-price">$40.000 COP / mes</div>
-        <div class="offer-sub">Desde $1.330 pesos al día • Plan Trimestral $105.000</div>
+        <div class="offer-sub">Desde $1.330 pesos al día • Trimestral $105.000</div>
       </div>
       <div class="cta-pill">Actívalo en el enlace 👇</div>
+    </div>
+
+    <!-- ================= MODO 2: CÓMO FUNCIONA (35s) ================= -->
+    <div class="scene" id="how-1">
+      <span class="tag-alert tag-green">ASÍ FUNCIONA AVISOPAGO</span>
+      <h1 class="headline">Solo necesitas <span class="green">2 cosas</span> que ya tienes</h1>
+      <div class="check-stack">
+        <div class="check-item" id="how-req-1">
+          📱 1. Tu celular Android
+          <small>Donde te llegan las notificaciones de Nequi, Daviplata o Bancolombia.</small>
+        </div>
+        <div class="check-item" id="how-req-2">
+          🖥️ 2. Cualquier pantalla en caja
+          <small>Un PC, una tablet vieja o un celular en tu mostrador con internet.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene" id="how-2">
+      <span class="tag-alert tag-green">PASOS 1 Y 2</span>
+      <h2 class="headline">El cliente paga normal, <span class="green">sin claves</span></h2>
+      <div class="flow-card">
+        <div class="flow-icon">💳</div>
+        <div>
+          <h4>1. Transferencia habitual</h4>
+          <p>El cliente paga con tu QR o llave de Nequi, Daviplata o Bancolombia.</p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-card">
+        <div class="flow-icon">🔒</div>
+        <div>
+          <h4>2. Lectura automática segura</h4>
+          <p>El puente lee solo la notificación real de ingreso. Nunca toca tus apps ni ve tu saldo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene" id="how-3">
+      <span class="tag-alert tag-green">PASO 3 • EN MENOS DE 2 SEGUNDOS</span>
+      <h2 class="headline">Suena en caja y <span class="green">queda registrado</span></h2>
+      <div class="live-box">
+        <div class="live-status">● MONITOR DE CAJA EN VIVO</div>
+        <div class="live-money">+ $32.000 COP</div>
+        <div class="live-bank">Daviplata • Confirmado al instante</div>
+        <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="voice-bubble">🔊 "Pago recibido por treinta y dos mil pesos"</div>
+      </div>
+      <div class="history-mini">
+        <div class="history-row"><span>10:42 AM • Nequi</span><strong>+ $45.000</strong></div>
+        <div class="history-row"><span>10:51 AM • Bancolombia</span><strong>+ $18.500</strong></div>
+        <div class="history-row"><span>11:03 AM • Daviplata</span><strong>+ $32.000</strong></div>
+      </div>
+    </div>
+
+    <div class="scene" id="how-4">
+      <span class="tag-alert tag-green">LISTO EN 5 MINUTOS</span>
+      <h2 class="headline">Actívalo hoy en <span class="green">3 clics</span></h2>
+      <div class="check-stack" style="margin-bottom:14px;">
+        <div class="check-item" id="how-act-1">1. Eliges plan Mensual ($40.000) o Trimestral ($105.000)</div>
+        <div class="check-item" id="how-act-2">2. Pagas seguro con Wompi (Nequi, PSE o tarjeta)</div>
+        <div class="check-item" id="how-act-3">3. Te lo dejamos sonando por WhatsApp en 5 minutos</div>
+      </div>
+      <div class="cta-pill">Activa AvisoPago en el enlace 👇</div>
     </div>
 
     <div class="progress-wrap">
       <div class="progress-bar" id="progress-bar"></div>
     </div>
 
-    <!-- OVERLAY INICIO / FINAL -->
+    <!-- OVERLAY INICIO / CUENTA REGRESIVA -->
     <div class="overlay" id="overlay">
       <div id="overlay-initial">
-        <p style="color:#94A3B8;font-size:0.9rem;margin-bottom:14px;">Formato vertical 9:16 listo para grabar pantalla (28 segundos)</p>
-        <button class="btn-start" id="btn-start">▶ Iniciar Video (3s cuenta regresiva)</button>
+        <p id="overlay-desc" style="color:#94A3B8;font-size:0.88rem;margin-bottom:14px;">Modo 1: Video Anuncio vertical 9:16 (28 segundos)</p>
+        <button class="btn-start" onclick="startSequence()">▶ Iniciar Video (3s cuenta regresiva)</button>
       </div>
       <div id="overlay-count" class="countdown-num" style="display:none;">3</div>
     </div>
   </div>
 
-  <!-- GUION PARA COPIAR Y PEGAR EN GENERADOR DE VOZ IA -->
+  <!-- GUION SINCRONIZADO PARA VOZ EN IA -->
   <div class="script-panel">
     <div class="script-header">
-      <span>🎙️ Guion exacto para tu Voz en IA (28 seg)</span>
+      <span id="script-title">🎙️ Guion exacto — Modo 1: Video Anuncio (28 seg)</span>
       <button class="btn-copy" id="btn-copy">Copiar guion</button>
     </div>
-    <p id="voice-script">¿Sabías que hoy cualquiera te edita un comprobante falso de Nequi o Daviplata en 10 segundos mientras tienes fila en tu negocio? Con AvisoPago dejas de pedir capturas. Apenas el cliente transfiere a tu Nequi, Daviplata o Bancolombia, la pantalla en tu caja ilumina el monto y lo anuncia en voz alta en menos de 2 segundos. Si no suena, no entró la plata. No necesitas datáfonos, no das tus claves bancarias y tus empleados confirman cada pago sin ver tu saldo. Actívalo hoy mismo en el enlace y protege tu caja desde mil trescientos pesos al día.</p>
+    <p id="voice-script"></p>
   </div>
 
   <script>
+    const SCRIPTS = {
+      ad: {
+        title: "🎙️ Guion exacto — Modo 1: Video Anuncio (28 seg)",
+        desc: "Modo 1: Video Anuncio vertical 9:16 (28 segundos)",
+        text: "¿Sabías que hoy cualquiera te edita un comprobante falso de Nequi o Daviplata en 10 segundos mientras tienes fila en tu negocio? Con AvisoPago dejas de pedir capturas. Apenas el cliente transfiere a tu Nequi, Daviplata o Bancolombia, la pantalla en tu caja ilumina el monto y lo anuncia en voz alta en menos de 2 segundos. Si no suena, no entró la plata. No necesitas datáfonos, no das tus claves bancarias y tus empleados confirman cada pago sin ver tu saldo. Actívalo hoy mismo en el enlace y protege tu caja desde mil trescientos pesos al día."
+      },
+      howto: {
+        title: "🎙️ Guion exacto — Modo 2: Cómo Funciona (35 seg)",
+        desc: "Modo 2: Video Explicativo vertical 9:16 (35 segundos)",
+        text: "¿Cómo funciona AvisoPago en tu negocio? Es súper sencillo y solo necesitas dos cosas que ya tienes: tu celular Android donde recibes las notificaciones de pago, y cualquier pantalla en tu caja, ya sea un computador, una tablet o un celular. Paso uno: el cliente te paga normal a tu QR o llave de Nequi, Daviplata o Bancolombia. Paso dos: nuestro puente detecta automáticamente únicamente la notificación real de ingreso, sin pedirte claves ni ver tu saldo. Paso tres: en menos de dos segundos, tu pantalla en caja ilumina el valor exacto, lo lee en voz alta y lo guarda en el historial del día para cuadrar tu caja fácil. Elige tu plan, paga seguro por Wompi y en cinco minutos te lo dejamos sonando por WhatsApp."
+      }
+    };
+
+    let currentMode = "ad";
+    let scheduledTimers = [];
+    let countdownInterval = null;
+    let audioCtx = null;
+
     const overlay = document.getElementById("overlay");
     const overlayInitial = document.getElementById("overlay-initial");
     const overlayCount = document.getElementById("overlay-count");
-    const btnStart = document.getElementById("btn-start");
     const progressBar = document.getElementById("progress-bar");
+    const allScenes = Array.from(document.querySelectorAll(".scene"));
+    const allChecks = Array.from(document.querySelectorAll(".check-item"));
 
-    const scenes = [
-      document.getElementById("scene-1"),
-      document.getElementById("scene-2"),
-      document.getElementById("scene-3"),
-      document.getElementById("scene-4")
-    ];
+    function schedule(fn, ms) {
+      const id = setTimeout(fn, ms);
+      scheduledTimers.push(id);
+    }
 
-    let audioCtx = null;
+    function clearAllTimers() {
+      scheduledTimers.forEach(clearTimeout);
+      scheduledTimers = [];
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+    }
 
     function playChime() {
       try {
@@ -519,78 +695,131 @@
       } catch (e) {}
     }
 
-    function showScene(index) {
-      scenes.forEach((s, i) => s.classList.toggle("active", i === index));
+    function showOnlyScene(id) {
+      allScenes.forEach(s => s.classList.toggle("active", s.id === id));
     }
 
-    function runTimeline() {
-      const totalMs = 28000;
+    function resetVisuals() {
+      clearAllTimers();
+      allScenes.forEach(s => s.classList.remove("active"));
+      allChecks.forEach(c => c.classList.remove("show"));
       progressBar.style.transition = "none";
       progressBar.style.width = "0%";
-      ["chk-1", "chk-2", "chk-3"].forEach(id => document.getElementById(id).classList.remove("show"));
+      overlayCount.style.display = "none";
+      overlayInitial.innerHTML = `
+        <p style="color:#94A3B8;font-size:0.88rem;margin-bottom:14px;">${SCRIPTS[currentMode].desc}</p>
+        <button class="btn-start" onclick="startSequence()">▶ Iniciar Video (3s cuenta regresiva)</button>
+      `;
+      overlayInitial.style.display = "block";
+      overlay.classList.remove("hidden");
+    }
 
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("btn-mode-ad").classList.toggle("active", mode === "ad");
+      document.getElementById("btn-mode-howto").classList.toggle("active", mode === "howto");
+      document.getElementById("script-title").textContent = SCRIPTS[mode].title;
+      document.getElementById("voice-script").textContent = SCRIPTS[mode].text;
+      resetVisuals();
+    }
+
+    function finishSequence() {
+      allScenes.forEach(s => s.classList.remove("active"));
+      overlayInitial.innerHTML = `
+        <p style="color:#94A3B8;font-size:0.88rem;margin-bottom:14px;">¡Video finalizado! Detén tu grabación.</p>
+        <button class="btn-start" onclick="startSequence()">↻ Repetir Video</button>
+      `;
+      overlayInitial.style.display = "block";
+      overlayCount.style.display = "none";
+      overlay.classList.remove("hidden");
+    }
+
+    function runAdTimeline() {
+      const totalMs = 28000;
       requestAnimationFrame(() => {
         progressBar.style.transition = `width ${totalMs}ms linear`;
         progressBar.style.width = "100%";
       });
 
-      // Escena 1: 0s
-      showScene(0);
+      showOnlyScene("ad-1");
 
-      // Escena 2: 5.5s (suena campana de pago)
-      setTimeout(() => {
-        showScene(1);
+      schedule(() => {
+        showOnlyScene("ad-2");
         playChime();
       }, 5500);
 
-      // Escena 3: 16.5s
-      setTimeout(() => {
-        showScene(2);
-        setTimeout(() => document.getElementById("chk-1").classList.add("show"), 300);
-        setTimeout(() => document.getElementById("chk-2").classList.add("show"), 1300);
-        setTimeout(() => document.getElementById("chk-3").classList.add("show"), 2300);
+      schedule(() => {
+        showOnlyScene("ad-3");
+        schedule(() => document.getElementById("ad-chk-1").classList.add("show"), 300);
+        schedule(() => document.getElementById("ad-chk-2").classList.add("show"), 1300);
+        schedule(() => document.getElementById("ad-chk-3").classList.add("show"), 2300);
       }, 16500);
 
-      // Escena 4: 22.5s
-      setTimeout(() => {
-        showScene(3);
-      }, 22500);
+      schedule(() => showOnlyScene("ad-4"), 22500);
+      schedule(finishSequence, 28500);
+    }
 
-      // Fin: 28.5s -> mostrar botón repetir
-      setTimeout(() => {
-        scenes.forEach(s => s.classList.remove("active"));
-        overlayInitial.innerHTML = `
-          <p style="color:#94A3B8;font-size:0.9rem;margin-bottom:14px;">¡Video finalizado! Detén tu grabación.</p>
-          <button class="btn-start" onclick="startSequence()">↻ Repetir Video</button>
-        `;
-        overlayInitial.style.display = "block";
-        overlayCount.style.display = "none";
-        overlay.classList.remove("hidden");
-      }, 28500);
+    function runHowtoTimeline() {
+      const totalMs = 35000;
+      requestAnimationFrame(() => {
+        progressBar.style.transition = `width ${totalMs}ms linear`;
+        progressBar.style.width = "100%";
+      });
+
+      // Escena 1: 0s - 8s (Solo necesitas 2 cosas)
+      showOnlyScene("how-1");
+      schedule(() => document.getElementById("how-req-1").classList.add("show"), 400);
+      schedule(() => document.getElementById("how-req-2").classList.add("show"), 2600);
+
+      // Escena 2: 8s - 17s (Pasos 1 y 2)
+      schedule(() => showOnlyScene("how-2"), 8000);
+
+      // Escena 3: 17s - 27s (Paso 3: suena y queda historial)
+      schedule(() => {
+        showOnlyScene("how-3");
+        playChime();
+      }, 17000);
+
+      // Escena 4: 27s - 35s (Activación en 3 clics)
+      schedule(() => {
+        showOnlyScene("how-4");
+        schedule(() => document.getElementById("how-act-1").classList.add("show"), 300);
+        schedule(() => document.getElementById("how-act-2").classList.add("show"), 1800);
+        schedule(() => document.getElementById("how-act-3").classList.add("show"), 3300);
+      }, 27000);
+
+      schedule(finishSequence, 35500);
     }
 
     function startSequence() {
+      clearAllTimers();
+      allScenes.forEach(s => s.classList.remove("active"));
+      allChecks.forEach(c => c.classList.remove("show"));
+      progressBar.style.transition = "none";
+      progressBar.style.width = "0%";
+
       if (!audioCtx) {
         try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
       }
+
       overlayInitial.style.display = "none";
       overlayCount.style.display = "block";
       let count = 3;
       overlayCount.textContent = count;
 
-      const timer = setInterval(() => {
+      countdownInterval = setInterval(() => {
         count -= 1;
         if (count > 0) {
           overlayCount.textContent = count;
         } else {
-          clearInterval(timer);
+          clearInterval(countdownInterval);
+          countdownInterval = null;
           overlay.classList.add("hidden");
-          runTimeline();
+          if (currentMode === "ad") runAdTimeline();
+          else runHowtoTimeline();
         }
       }, 1000);
     }
-
-    btnStart.addEventListener("click", startSequence);
 
     document.getElementById("btn-copy").addEventListener("click", () => {
       const text = document.getElementById("voice-script").textContent;
@@ -599,6 +828,9 @@
       btn.textContent = "✓ Copiado";
       setTimeout(() => (btn.textContent = "Copiar guion"), 2000);
     });
+
+    // Inicializar en Modo 1
+    setMode("ad");
   </script>
 </body>
 </html>
