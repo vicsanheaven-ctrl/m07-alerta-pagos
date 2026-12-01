@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio Video 9:16 (2 en 1) — AvisoPago</title>
+  <title>Estudio Video 9:16 (App Activa) — AvisoPago</title>
   <style>
     :root {
       --bg: #0F172A;
       --surface: #111827;
+      --surface-2: #1E293B;
       --border: #1F2937;
       --primary: #10B981;
       --primary-bright: #22C55E;
@@ -27,11 +28,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      gap: 14px;
+      padding: 14px;
+      gap: 12px;
     }
 
-    /* Selector de modo (fuera del marco 9:16 para que no salga en el video) */
+    /* Selector fuera del marco 9:16 */
     .mode-switcher {
       display: flex;
       gap: 10px;
@@ -45,7 +46,7 @@
       border: 1px solid #334155;
       border-radius: 10px;
       padding: 9px 16px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
@@ -57,12 +58,12 @@
       border-color: var(--primary-bright);
     }
 
-    /* Marco vertical 9:16 exacto para grabar */
+    /* Marco vertical 9:16 exacto */
     .phone-frame {
       position: relative;
-      height: min(78vh, 690px);
+      height: min(79vh, 700px);
       aspect-ratio: 9 / 16;
-      background: radial-gradient(circle at top, #162447 0%, var(--bg) 58%, #090E1A 100%);
+      background: var(--bg);
       border: 2px solid #26334D;
       border-radius: 22px;
       overflow: hidden;
@@ -70,14 +71,17 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 24px 20px;
     }
 
-    .top-brand {
+    /* Barra superior tipo navegador/app */
+    .app-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      z-index: 5;
+      padding: 14px 16px;
+      background: #0B1222;
+      border-bottom: 1px solid var(--border);
+      z-index: 6;
     }
 
     .brand-pill {
@@ -85,22 +89,25 @@
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
     }
 
     .brand-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid rgba(16, 185, 129, 0.4);
       display: grid;
       place-items: center;
     }
 
-    .rec-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
       color: var(--primary-bright);
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.35);
@@ -108,23 +115,33 @@
       border-radius: 999px;
     }
 
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary-bright);
+      box-shadow: 0 0 8px var(--primary-bright);
+    }
+
+    /* Contenedor de escenas */
     .scene {
       position: absolute;
-      inset: 68px 20px 42px 20px;
+      inset: 55px 0 6px 0;
+      padding: 16px;
       display: flex;
       flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .scene.active { opacity: 1; }
+
+    /* ================= MODO 1 (ANUNCIO) ================= */
+    .ad-center {
       justify-content: center;
       align-items: center;
       text-align: center;
-      opacity: 0;
-      transform: translateY(18px) scale(0.97);
-      pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    .scene.active {
-      opacity: 1;
-      transform: translateY(0) scale(1);
     }
 
     .tag-alert {
@@ -150,7 +167,7 @@
     }
 
     .headline {
-      font-size: 1.55rem;
+      font-size: 1.52rem;
       font-weight: 900;
       line-height: 1.15;
       letter-spacing: -0.02em;
@@ -160,34 +177,27 @@
     .headline span.green { color: var(--primary-bright); }
     .headline span.red { color: #F87171; }
 
-    /* Tarjetas comunes */
-    .info-card {
+    .fake-card {
       width: 100%;
       background: var(--surface);
-      border: 1px solid #26334D;
+      border: 1px solid #334155;
       border-radius: 16px;
       padding: 16px;
-      text-align: left;
+      text-align: center;
     }
 
     .fake-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .fake-amount {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #E2E8F0;
-      margin: 6px 0;
-      text-align: center;
-    }
+    .fake-amount { font-size: 1.6rem; font-weight: 800; margin: 6px 0; }
 
     .stamp-fake {
-      margin-top: 10px;
+      margin-top: 8px;
       display: inline-block;
       border: 2px solid var(--danger);
       color: #FCA5A5;
@@ -199,168 +209,23 @@
       transform: rotate(-3deg);
     }
 
-    /* Monitor vivo */
-    .live-box {
-      width: 100%;
-      background: var(--surface);
-      border: 2px solid var(--primary-bright);
-      border-radius: 18px;
-      padding: 18px 14px;
-      box-shadow: 0 0 35px rgba(34, 197, 94, 0.25);
-      animation: pulseGlow 1.6s infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 24px rgba(34, 197, 94, 0.22); }
-      50% { box-shadow: 0 0 42px rgba(34, 197, 94, 0.48); }
-    }
-
-    .live-status {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--primary-bright);
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-    }
-
-    .live-money {
-      font-size: 2.1rem;
-      font-weight: 900;
-      color: var(--primary-bright);
-      line-height: 1.1;
-    }
-
-    .live-bank {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .bars {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 5px;
-      height: 24px;
-      margin: 12px 0 8px;
-    }
-
-    .bars span {
-      width: 5px;
-      background: var(--primary-bright);
-      border-radius: 99px;
-      animation: wave 0.7s infinite ease-in-out;
-    }
-
-    .bars span:nth-child(2) { animation-delay: 0.15s; }
-    .bars span:nth-child(3) { animation-delay: 0.3s; }
-    .bars span:nth-child(4) { animation-delay: 0.1s; }
-    .bars span:nth-child(5) { animation-delay: 0.25s; }
-
-    @keyframes wave {
-      0%, 100% { height: 7px; }
-      50% { height: 24px; }
-    }
-
-    .voice-bubble {
-      background: rgba(16, 185, 129, 0.14);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #D1FAE5;
-    }
-
-    /* Checklist / Pasos animados */
-    .check-stack {
-      width: 100%;
-      display: grid;
-      gap: 11px;
-      text-align: left;
-    }
+    .check-stack { width: 100%; display: grid; gap: 11px; text-align: left; }
 
     .check-item {
       background: var(--surface);
       border: 1px solid #26334D;
       border-left: 4px solid var(--primary-bright);
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      padding: 13px 14px;
+      font-size: 0.9rem;
       font-weight: 700;
       opacity: 0;
       transform: translateX(-14px);
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
-    .check-item small {
-      display: block;
-      font-weight: 400;
-      color: var(--muted);
-      margin-top: 3px;
-      font-size: 0.78rem;
-    }
+    .check-item.show { opacity: 1; transform: translateX(0); }
 
-    .check-item.show {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* Flujo visual Modo 2 */
-    .flow-card {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid #26334D;
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
-    }
-
-    .flow-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--primary-bright);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .flow-card h4 { font-size: 0.92rem; margin-bottom: 2px; }
-    .flow-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
-
-    .flow-arrow {
-      color: var(--primary-bright);
-      font-size: 1.2rem;
-      font-weight: 900;
-      margin: 4px 0;
-    }
-
-    .history-mini {
-      width: 100%;
-      margin-top: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid #1F2937;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.76rem;
-      display: grid;
-      gap: 6px;
-    }
-
-    .history-row {
-      display: flex;
-      justify-content: space-between;
-      color: #CBD5E1;
-    }
-
-    .history-row strong { color: var(--primary-bright); }
-
-    /* Oferta final */
     .offer-card {
       width: 100%;
       background: var(--surface);
@@ -370,54 +235,324 @@
       margin-bottom: 14px;
     }
 
-    .offer-price {
-      font-size: 1.95rem;
-      font-weight: 900;
-      color: var(--primary-bright);
-    }
-
-    .offer-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .offer-price { font-size: 1.95rem; font-weight: 900; color: var(--primary-bright); }
+    .offer-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
 
     .cta-pill {
       width: 100%;
       background: var(--primary-bright);
       color: #052E16;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.98rem;
       padding: 14px;
       border-radius: 14px;
+      text-align: center;
       animation: bounceCta 1.2s infinite;
     }
 
     @keyframes bounceCta {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+      50% { transform: scale(1.03); }
     }
 
+    /* ================= MODO 2: APP REAL ACTIVA ================= */
+    /* Pantalla 2A: Login real con PIN de caja */
+    .login-view {
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid #26334D;
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-box h2 { font-size: 1.15rem; margin-bottom: 4px; }
+    .login-box p { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
+
+    .field-mock {
+      background: #0B1222;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .field-mock label {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .field-mock .val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 22px;
+      letter-spacing: 0.12em;
+    }
+
+    .btn-login-mock {
+      width: 100%;
+      background: var(--primary);
+      color: #052E16;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 4px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-login-mock.pressed {
+      background: var(--primary-bright);
+      transform: scale(0.96);
+    }
+
+    /* Pantalla 2B: Monitor de Caja Real en Vivo */
+    .app-live-view {
+      gap: 10px;
+      justify-content: flex-start;
+    }
+
+    /* Notificación push simulada de Android arriba */
+    .android-push {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      background: #1E293B;
+      border: 1px solid #475569;
+      border-left: 4px solid #38BDF8;
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+      z-index: 15;
+      transform: translateY(-130%);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .android-push.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .push-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: #94A3B8;
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+
+    .push-body {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    /* Tarjeta KPI Total Hoy */
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-total {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text);
+      transition: color 0.3s;
+    }
+
+    .kpi-total.bump { color: var(--primary-bright); }
+
+    .kpi-count {
+      font-size: 0.72rem;
+      color: var(--primary-bright);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Monitor Central (Estado en espera vs Alerta Verde de Pago) */
+    .monitor-hero {
+      background: var(--surface);
+      border: 1.5px solid #26334D;
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      transition: all 0.35s ease;
+    }
+
+    .monitor-hero.alert-active {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, var(--surface) 100%);
+      border-color: var(--primary-bright);
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.35);
+    }
+
+    .monitor-state {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .monitor-hero.alert-active .monitor-state { color: var(--primary-bright); }
+
+    .monitor-amount {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-bright);
+      line-height: 1.1;
+    }
+
+    .monitor-sender {
+      font-size: 0.82rem;
+      color: #E2E8F0;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .bars {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 4px;
+      height: 18px;
+      margin: 10px 0 8px;
+    }
+
+    .bars span {
+      width: 4px;
+      background: var(--primary-bright);
+      border-radius: 99px;
+      animation: wave 0.65s infinite ease-in-out;
+    }
+
+    .bars span:nth-child(2) { animation-delay: 0.15s; }
+    .bars span:nth-child(3) { animation-delay: 0.3s; }
+    .bars span:nth-child(4) { animation-delay: 0.1s; }
+    .bars span:nth-child(5) { animation-delay: 0.25s; }
+
+    @keyframes wave {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    .voice-strip {
+      background: rgba(16, 185, 129, 0.15);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      color: #D1FAE5;
+      font-weight: 600;
+    }
+
+    /* Historial en vivo de la app */
+    .feed-box {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow: hidden;
+    }
+
+    .feed-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .feed-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0B1222;
+      border: 1px solid #1E293B;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      animation: slideDown 0.35s ease;
+    }
+
+    .feed-item.new-highlight {
+      border-color: rgba(34, 197, 94, 0.65);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feed-left strong { display: block; font-size: 0.8rem; color: var(--text); }
+    .feed-left span { font-size: 0.7rem; color: var(--muted); }
+    .feed-amount { font-weight: 800; color: var(--primary-bright); font-size: 0.86rem; }
+
+    /* Banner inferior de cierre sobre la app activa */
+    .bottom-cta-float {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1.5px solid var(--primary-bright);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+
+    .bottom-cta-float.show { display: block; animation: slideDown 0.4s ease; }
+    .bottom-cta-float p { font-size: 0.78rem; color: #E2E8F0; margin-bottom: 8px; font-weight: 700; }
+
+    /* Barra progreso */
     .progress-wrap {
       width: 100%;
       height: 5px;
       background: #1E293B;
-      border-radius: 99px;
-      overflow: hidden;
-      z-index: 5;
+      z-index: 6;
     }
 
-    .progress-bar {
-      width: 0%;
-      height: 100%;
-      background: var(--primary-bright);
-    }
+    .progress-bar { width: 0%; height: 100%; background: var(--primary-bright); }
 
+    /* Overlay inicio */
     .overlay {
       position: absolute;
       inset: 0;
       background: rgba(15, 23, 42, 0.95);
-      z-index: 20;
+      z-index: 25;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -435,25 +570,21 @@
       border: none;
       border-radius: 14px;
       padding: 15px 22px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .countdown-num {
-      font-size: 4.5rem;
-      font-weight: 900;
-      color: var(--primary-bright);
-    }
+    .countdown-num { font-size: 4.5rem; font-weight: 900; color: var(--primary-bright); }
 
-    /* Panel de guion */
+    /* Panel guion */
     .script-panel {
       width: min(94vw, 540px);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 0.84rem;
+      padding: 13px 15px;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
@@ -461,7 +592,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       color: var(--text);
       font-weight: 700;
       gap: 10px;
@@ -482,33 +613,32 @@
 </head>
 <body>
 
-  <!-- SELECTOR DE MODO (FUERA DEL MARCO QUE GRABAS) -->
   <div class="mode-switcher">
     <button class="mode-btn active" id="btn-mode-ad" onclick="setMode('ad')">🔥 Modo 1: Video Anuncio (28s)</button>
-    <button class="mode-btn" id="btn-mode-howto" onclick="setMode('howto')">⚙️ Modo 2: Cómo Funciona (35s)</button>
+    <button class="mode-btn" id="btn-mode-howto" onclick="setMode('howto')">📱 Modo 2: App Activa en Vivo (35s)</button>
   </div>
 
   <div class="phone-frame" id="stage">
-    <div class="top-brand">
+    <div class="app-topbar">
       <div class="brand-pill">
         <span class="brand-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2v20" />
             <path d="M15.5 6.5c0-1.6-1.6-2.5-3.5-2.5S8.5 5 8.5 6.8c0 3.7 7 2.4 7 6.4 0 1.8-1.6 2.8-3.5 2.8s-3.5-1-3.5-2.6" />
             <path d="M4.5 9a5 5 0 0 0 0 6" />
             <path d="M19.5 9a5 5 0 0 1 0 6" />
           </svg>
         </span>
-        AvisoPago
+        <span id="topbar-title">AvisoPago</span>
       </div>
-      <span class="rec-badge">Nequi • Daviplata • Bancolombia</span>
+      <span class="status-pill"><span class="status-dot"></span> <span id="topbar-badge">EN VIVO</span></span>
     </div>
 
     <!-- ================= MODO 1: VIDEO ANUNCIO (28s) ================= -->
-    <div class="scene" id="ad-1">
+    <div class="scene ad-center" id="ad-1">
       <span class="tag-alert tag-danger">⚠️ ALERTA EN TU MOSTRADOR</span>
       <h1 class="headline">¿Sigues confiando en <span class="red">pantallazos</span> de Nequi?</h1>
-      <div class="info-card" style="text-align:center;">
+      <div class="fake-card">
         <div class="fake-row"><span>Comprobante recibido</span><span>Hoy</span></div>
         <div class="fake-amount">$85.000 COP</div>
         <div class="fake-row"><span>Referencia</span><span>#9948120</span></div>
@@ -516,19 +646,19 @@
       </div>
     </div>
 
-    <div class="scene" id="ad-2">
+    <div class="scene ad-center" id="ad-2">
       <span class="tag-alert tag-green">VERIFICACIÓN EN 2 SEGUNDOS</span>
       <h2 class="headline">Si <span class="green">no suena</span>,<br>no entró la plata.</h2>
-      <div class="live-box">
-        <div class="live-status">● PAGO REAL DETECTADO</div>
-        <div class="live-money">+ $45.000 COP</div>
-        <div class="live-bank">Nequi • Transferencia verificada</div>
+      <div class="monitor-hero alert-active" style="width:100%;">
+        <div class="monitor-state">● PAGO REAL DETECTADO</div>
+        <div class="monitor-amount">+ $45.000 COP</div>
+        <div class="monitor-sender">Nequi • Transferencia verificada</div>
         <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="voice-bubble">🔊 "Pago recibido por cuarenta y cinco mil pesos"</div>
+        <div class="voice-strip">🔊 "Pago recibido por cuarenta y cinco mil pesos"</div>
       </div>
     </div>
 
-    <div class="scene" id="ad-3">
+    <div class="scene ad-center" id="ad-3">
       <span class="tag-alert tag-green">CERO FRICCIÓN EN CAJA</span>
       <h2 class="headline">Cobra rápido y <span class="green">sin riesgos</span></h2>
       <div class="check-stack">
@@ -538,7 +668,7 @@
       </div>
     </div>
 
-    <div class="scene" id="ad-4">
+    <div class="scene ad-center" id="ad-4">
       <span class="tag-alert tag-green">ACTIVACIÓN EN 5 MINUTOS</span>
       <h2 class="headline">Protege tu caja <span class="green">hoy mismo</span></h2>
       <div class="offer-card">
@@ -548,75 +678,77 @@
       <div class="cta-pill">Actívalo en el enlace 👇</div>
     </div>
 
-    <!-- ================= MODO 2: CÓMO FUNCIONA (35s) ================= -->
-    <div class="scene" id="how-1">
-      <span class="tag-alert tag-green">ASÍ FUNCIONA AVISOPAGO</span>
-      <h1 class="headline">Solo necesitas <span class="green">2 cosas</span> que ya tienes</h1>
-      <div class="check-stack">
-        <div class="check-item" id="how-req-1">
-          📱 1. Tu celular Android
-          <small>Donde te llegan las notificaciones de Nequi, Daviplata o Bancolombia.</small>
+    <!-- ================= MODO 2: LA APP REAL ACTIVA EN VIVO (35s) ================= -->
+    <!-- Escena 2A: Ingreso con PIN de caja -->
+    <div class="scene login-view" id="how-login">
+      <div class="login-box">
+        <span class="tag-alert tag-green" style="margin-bottom:10px;">MONITOR DE CAJA</span>
+        <h2>Acceso a tu negocio</h2>
+        <p>Tu cajero entra con un PIN sin ver tus claves ni saldo bancario</p>
+        <div class="field-mock">
+          <label>Comercio</label>
+          <div class="val" style="letter-spacing:normal;">Tienda Demo</div>
         </div>
-        <div class="check-item" id="how-req-2">
-          🖥️ 2. Cualquier pantalla en caja
-          <small>Un PC, una tablet vieja o un celular en tu mostrador con internet.</small>
+        <div class="field-mock">
+          <label>PIN de Caja</label>
+          <div class="val" id="pin-display"></div>
         </div>
+        <div class="btn-login-mock" id="btn-login-mock">Abrir Monitor en Vivo</div>
       </div>
     </div>
 
-    <div class="scene" id="how-2">
-      <span class="tag-alert tag-green">PASOS 1 Y 2</span>
-      <h2 class="headline">El cliente paga normal, <span class="green">sin claves</span></h2>
-      <div class="flow-card">
-        <div class="flow-icon">💳</div>
+    <!-- Escena 2B: Pantalla Activa en Tiempo Real -->
+    <div class="scene app-live-view" id="how-app">
+      <!-- Notificación Android simulada -->
+      <div class="android-push" id="android-push">
+        <div class="push-head">
+          <span id="push-app">📱 Nequi • Ahora</span>
+          <span>Notificación en celular del dueño</span>
+        </div>
+        <div class="push-body" id="push-text">¡Plata! Laura Gómez te envió $35.000</div>
+      </div>
+
+      <!-- Total acumulado hoy -->
+      <div class="kpi-card">
         <div>
-          <h4>1. Transferencia habitual</h4>
-          <p>El cliente paga con tu QR o llave de Nequi, Daviplata o Bancolombia.</p>
+          <div class="kpi-label">Total recibido hoy</div>
+          <div class="kpi-total" id="kpi-total">$63.500</div>
+        </div>
+        <span class="kpi-count" id="kpi-count">2 pagos hoy</span>
+      </div>
+
+      <!-- Monitor Central -->
+      <div class="monitor-hero" id="live-monitor-card">
+        <div class="monitor-state" id="live-state">● ESCUCHANDO PAGOS EN TIEMPO REAL</div>
+        <div class="monitor-amount" id="live-amount" style="font-size:1.35rem;color:#94A3B8;margin:8px 0;">Esperando transferencia...</div>
+        <div class="monitor-sender" id="live-sender" style="color:#64748B;font-size:0.78rem;">Nequi • Daviplata • Bancolombia</div>
+        <div id="live-audio-wrap" style="display:none;">
+          <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="voice-strip" id="live-voice-text"></div>
         </div>
       </div>
-      <div class="flow-arrow">↓</div>
-      <div class="flow-card">
-        <div class="flow-icon">🔒</div>
-        <div>
-          <h4>2. Lectura automática segura</h4>
-          <p>El puente lee solo la notificación real de ingreso. Nunca toca tus apps ni ve tu saldo.</p>
+
+      <!-- Historial del día -->
+      <div class="feed-box">
+        <div class="feed-header">
+          <span>PAGOS VERIFICADOS DE HOY</span>
+          <span>SIN SALDOS</span>
         </div>
+        <div id="feed-list" style="display:grid;gap:6px;"></div>
       </div>
-    </div>
 
-    <div class="scene" id="how-3">
-      <span class="tag-alert tag-green">PASO 3 • EN MENOS DE 2 SEGUNDOS</span>
-      <h2 class="headline">Suena en caja y <span class="green">queda registrado</span></h2>
-      <div class="live-box">
-        <div class="live-status">● MONITOR DE CAJA EN VIVO</div>
-        <div class="live-money">+ $32.000 COP</div>
-        <div class="live-bank">Daviplata • Confirmado al instante</div>
-        <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="voice-bubble">🔊 "Pago recibido por treinta y dos mil pesos"</div>
+      <!-- Cierre final sobre la misma app activa -->
+      <div class="bottom-cta-float" id="bottom-cta">
+        <p>Así funciona AvisoPago activo en tu negocio ($40.000/mes)</p>
+        <div class="cta-pill" style="padding:11px;font-size:0.9rem;">Actívalo en el enlace 👇</div>
       </div>
-      <div class="history-mini">
-        <div class="history-row"><span>10:42 AM • Nequi</span><strong>+ $45.000</strong></div>
-        <div class="history-row"><span>10:51 AM • Bancolombia</span><strong>+ $18.500</strong></div>
-        <div class="history-row"><span>11:03 AM • Daviplata</span><strong>+ $32.000</strong></div>
-      </div>
-    </div>
-
-    <div class="scene" id="how-4">
-      <span class="tag-alert tag-green">LISTO EN 5 MINUTOS</span>
-      <h2 class="headline">Actívalo hoy en <span class="green">3 clics</span></h2>
-      <div class="check-stack" style="margin-bottom:14px;">
-        <div class="check-item" id="how-act-1">1. Eliges plan Mensual ($40.000) o Trimestral ($105.000)</div>
-        <div class="check-item" id="how-act-2">2. Pagas seguro con Wompi (Nequi, PSE o tarjeta)</div>
-        <div class="check-item" id="how-act-3">3. Te lo dejamos sonando por WhatsApp en 5 minutos</div>
-      </div>
-      <div class="cta-pill">Activa AvisoPago en el enlace 👇</div>
     </div>
 
     <div class="progress-wrap">
       <div class="progress-bar" id="progress-bar"></div>
     </div>
 
-    <!-- OVERLAY INICIO / CUENTA REGRESIVA -->
+    <!-- Overlay Inicio -->
     <div class="overlay" id="overlay">
       <div id="overlay-initial">
         <p id="overlay-desc" style="color:#94A3B8;font-size:0.88rem;margin-bottom:14px;">Modo 1: Video Anuncio vertical 9:16 (28 segundos)</p>
@@ -626,7 +758,7 @@
     </div>
   </div>
 
-  <!-- GUION SINCRONIZADO PARA VOZ EN IA -->
+  <!-- Guion para Voz IA -->
   <div class="script-panel">
     <div class="script-header">
       <span id="script-title">🎙️ Guion exacto — Modo 1: Video Anuncio (28 seg)</span>
@@ -643,9 +775,9 @@
         text: "¿Sabías que hoy cualquiera te edita un comprobante falso de Nequi o Daviplata en 10 segundos mientras tienes fila en tu negocio? Con AvisoPago dejas de pedir capturas. Apenas el cliente transfiere a tu Nequi, Daviplata o Bancolombia, la pantalla en tu caja ilumina el monto y lo anuncia en voz alta en menos de 2 segundos. Si no suena, no entró la plata. No necesitas datáfonos, no das tus claves bancarias y tus empleados confirman cada pago sin ver tu saldo. Actívalo hoy mismo en el enlace y protege tu caja desde mil trescientos pesos al día."
       },
       howto: {
-        title: "🎙️ Guion exacto — Modo 2: Cómo Funciona (35 seg)",
-        desc: "Modo 2: Video Explicativo vertical 9:16 (35 segundos)",
-        text: "¿Cómo funciona AvisoPago en tu negocio? Es súper sencillo y solo necesitas dos cosas que ya tienes: tu celular Android donde recibes las notificaciones de pago, y cualquier pantalla en tu caja, ya sea un computador, una tablet o un celular. Paso uno: el cliente te paga normal a tu QR o llave de Nequi, Daviplata o Bancolombia. Paso dos: nuestro puente detecta automáticamente únicamente la notificación real de ingreso, sin pedirte claves ni ver tu saldo. Paso tres: en menos de dos segundos, tu pantalla en caja ilumina el valor exacto, lo lee en voz alta y lo guarda en el historial del día para cuadrar tu caja fácil. Elige tu plan, paga seguro por Wompi y en cinco minutos te lo dejamos sonando por WhatsApp."
+        title: "🎙️ Guion exacto — Modo 2: App Activa en Vivo (35 seg)",
+        desc: "Modo 2: Pantalla real de AvisoPago activa en vivo (35 segundos)",
+        text: "Mira cómo se ve AvisoPago activo en tu negocio. Tu cajero entra a la página con un PIN de tienda, sin tener acceso a tus cuentas ni ver tu saldo. Apenas un cliente te transfiere a Nequi, Daviplata o Bancolombia, el sistema detecta la notificación real en tu celular y en menos de dos segundos ilumina la pantalla en verde, suena la campana y lo anuncia en voz alta con el nombre de quien pagó. Cada transferencia suma automáticamente al total del día y queda guardada en el historial para cuadrar caja sin pedir pantallazos. Actívalo hoy desde cuarenta mil pesos al mes."
       }
     };
 
@@ -659,11 +791,9 @@
     const overlayCount = document.getElementById("overlay-count");
     const progressBar = document.getElementById("progress-bar");
     const allScenes = Array.from(document.querySelectorAll(".scene"));
-    const allChecks = Array.from(document.querySelectorAll(".check-item"));
 
     function schedule(fn, ms) {
-      const id = setTimeout(fn, ms);
-      scheduledTimers.push(id);
+      scheduledTimers.push(setTimeout(fn, ms));
     }
 
     function clearAllTimers() {
@@ -685,7 +815,7 @@
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, now + idx * 0.14);
           gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.25, now + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.26, now + idx * 0.14 + 0.03);
           gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.65);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
@@ -699,10 +829,46 @@
       allScenes.forEach(s => s.classList.toggle("active", s.id === id));
     }
 
+    function resetAppSimulation() {
+      document.getElementById("topbar-title").textContent = "AvisoPago";
+      document.getElementById("topbar-badge").textContent = "EN VIVO";
+      document.getElementById("pin-display").textContent = "";
+      document.getElementById("btn-login-mock").classList.remove("pressed");
+      document.getElementById("android-push").classList.remove("show");
+      document.getElementById("kpi-total").textContent = "$63.500";
+      document.getElementById("kpi-total").classList.remove("bump");
+      document.getElementById("kpi-count").textContent = "2 pagos hoy";
+
+      const hero = document.getElementById("live-monitor-card");
+      hero.classList.remove("alert-active");
+      document.getElementById("live-state").textContent = "● ESCUCHANDO PAGOS EN TIEMPO REAL";
+      const amt = document.getElementById("live-amount");
+      amt.style.fontSize = "1.35rem";
+      amt.style.color = "#94A3B8";
+      amt.textContent = "Esperando transferencia...";
+      const snd = document.getElementById("live-sender");
+      snd.style.color = "#64748B";
+      snd.textContent = "Nequi • Daviplata • Bancolombia";
+      document.getElementById("live-audio-wrap").style.display = "none";
+      document.getElementById("bottom-cta").classList.remove("show");
+
+      document.getElementById("feed-list").innerHTML = `
+        <div class="feed-item">
+          <div class="feed-left"><strong>María Fernanda</strong><span>Nequi • 10:15 AM</span></div>
+          <div class="feed-amount">+$45.000</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-left"><strong>Carlos Ruiz</strong><span>Bancolombia • 10:28 AM</span></div>
+          <div class="feed-amount">+$18.500</div>
+        </div>
+      `;
+    }
+
     function resetVisuals() {
       clearAllTimers();
       allScenes.forEach(s => s.classList.remove("active"));
-      allChecks.forEach(c => c.classList.remove("show"));
+      ["ad-chk-1", "ad-chk-2", "ad-chk-3"].forEach(id => document.getElementById(id).classList.remove("show"));
+      resetAppSimulation();
       progressBar.style.transition = "none";
       progressBar.style.width = "0%";
       overlayCount.style.display = "none";
@@ -734,6 +900,51 @@
       overlay.classList.remove("hidden");
     }
 
+    function triggerIncomingPayment({ app, pushMsg, amountText, senderText, voiceText, newTotal, countLabel, rowName, rowBank }) {
+      const push = document.getElementById("android-push");
+      document.getElementById("push-app").textContent = `📱 ${app} • Ahora`;
+      document.getElementById("push-text").textContent = pushMsg;
+      push.classList.add("show");
+
+      schedule(() => {
+        playChime();
+        const hero = document.getElementById("live-monitor-card");
+        hero.classList.add("alert-active");
+        document.getElementById("live-state").textContent = "● PAGO REAL VERIFICADO";
+
+        const amt = document.getElementById("live-amount");
+        amt.style.fontSize = "2rem";
+        amt.style.color = "#22C55E";
+        amt.textContent = amountText;
+
+        const snd = document.getElementById("live-sender");
+        snd.style.color = "#E2E8F0";
+        snd.textContent = senderText;
+
+        document.getElementById("live-voice-text").textContent = voiceText;
+        document.getElementById("live-audio-wrap").style.display = "block";
+
+        const totalEl = document.getElementById("kpi-total");
+        totalEl.textContent = newTotal;
+        totalEl.classList.add("bump");
+        document.getElementById("kpi-count").textContent = countLabel;
+
+        const feed = document.getElementById("feed-list");
+        const item = document.createElement("div");
+        item.className = "feed-item new-highlight";
+        item.innerHTML = `
+          <div class="feed-left"><strong>${rowName}</strong><span>${rowBank} • Ahora</span></div>
+          <div class="feed-amount">${amountText}</div>
+        `;
+        feed.prepend(item);
+      }, 1100);
+
+      schedule(() => {
+        push.classList.remove("show");
+        document.getElementById("kpi-total").classList.remove("bump");
+      }, 5200);
+    }
+
     function runAdTimeline() {
       const totalMs = 28000;
       requestAnimationFrame(() => {
@@ -742,19 +953,13 @@
       });
 
       showOnlyScene("ad-1");
-
-      schedule(() => {
-        showOnlyScene("ad-2");
-        playChime();
-      }, 5500);
-
+      schedule(() => { showOnlyScene("ad-2"); playChime(); }, 5500);
       schedule(() => {
         showOnlyScene("ad-3");
         schedule(() => document.getElementById("ad-chk-1").classList.add("show"), 300);
         schedule(() => document.getElementById("ad-chk-2").classList.add("show"), 1300);
         schedule(() => document.getElementById("ad-chk-3").classList.add("show"), 2300);
       }, 16500);
-
       schedule(() => showOnlyScene("ad-4"), 22500);
       schedule(finishSequence, 28500);
     }
@@ -766,38 +971,62 @@
         progressBar.style.width = "100%";
       });
 
-      // Escena 1: 0s - 8s (Solo necesitas 2 cosas)
-      showOnlyScene("how-1");
-      schedule(() => document.getElementById("how-req-1").classList.add("show"), 400);
-      schedule(() => document.getElementById("how-req-2").classList.add("show"), 2600);
+      // 0s - 5.2s: Acceso por PIN en la app
+      showOnlyScene("how-login");
+      const pinEl = document.getElementById("pin-display");
+      schedule(() => (pinEl.textContent = "•"), 900);
+      schedule(() => (pinEl.textContent = "• •"), 1500);
+      schedule(() => (pinEl.textContent = "• • •"), 2100);
+      schedule(() => (pinEl.textContent = "• • • •"), 2700);
+      schedule(() => document.getElementById("btn-login-mock").classList.add("pressed"), 3500);
 
-      // Escena 2: 8s - 17s (Pasos 1 y 2)
-      schedule(() => showOnlyScene("how-2"), 8000);
-
-      // Escena 3: 17s - 27s (Paso 3: suena y queda historial)
+      // 5.2s: Entra al Monitor de Caja activo
       schedule(() => {
-        showOnlyScene("how-3");
-        playChime();
-      }, 17000);
+        document.getElementById("topbar-title").textContent = "AvisoPago · Tienda Demo";
+        document.getElementById("topbar-badge").textContent = "CONECTADO";
+        showOnlyScene("how-app");
+      }, 4800);
 
-      // Escena 4: 27s - 35s (Activación en 3 clics)
+      // 10.5s: Entra pago real #1 por Nequi
       schedule(() => {
-        showOnlyScene("how-4");
-        schedule(() => document.getElementById("how-act-1").classList.add("show"), 300);
-        schedule(() => document.getElementById("how-act-2").classList.add("show"), 1800);
-        schedule(() => document.getElementById("how-act-3").classList.add("show"), 3300);
-      }, 27000);
+        triggerIncomingPayment({
+          app: "Nequi",
+          pushMsg: "¡Plata! Laura Gómez te envió $35.000",
+          amountText: "+$35.000",
+          senderText: "Nequi • Laura Gómez",
+          voiceText: '🔊 "Pago recibido por Nequi de treinta y cinco mil pesos"',
+          newTotal: "$98.500",
+          countLabel: "3 pagos hoy",
+          rowName: "Laura Gómez",
+          rowBank: "Nequi"
+        });
+      }, 10500);
+
+      // 20.5s: Entra pago real #2 por Daviplata
+      schedule(() => {
+        triggerIncomingPayment({
+          app: "DaviPlata",
+          pushMsg: "Recibiste $50.000 de Andrés Mejía",
+          amountText: "+$50.000",
+          senderText: "Daviplata • Andrés Mejía",
+          voiceText: '🔊 "Pago recibido por Daviplata de cincuenta mil pesos"',
+          newTotal: "$148.500",
+          countLabel: "4 pagos hoy",
+          rowName: "Andrés Mejía",
+          rowBank: "Daviplata"
+        });
+      }, 20500);
+
+      // 29.5s: Aparece cierre comercial sobre la misma app activa
+      schedule(() => {
+        document.getElementById("bottom-cta").classList.add("show");
+      }, 29500);
 
       schedule(finishSequence, 35500);
     }
 
     function startSequence() {
-      clearAllTimers();
-      allScenes.forEach(s => s.classList.remove("active"));
-      allChecks.forEach(c => c.classList.remove("show"));
-      progressBar.style.transition = "none";
-      progressBar.style.width = "0%";
-
+      resetVisuals();
       if (!audioCtx) {
         try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
       }
@@ -829,7 +1058,6 @@
       setTimeout(() => (btn.textContent = "Copiar guion"), 2000);
     });
 
-    // Inicializar en Modo 1
     setMode("ad");
   </script>
 </body>
