@@ -3,81 +3,350 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Admin — Microapps</title>
+  <title>Vicsan Tech — Control Central de MicroApps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #0f172a; --card: #1e293b; --border: #334155;
-      --text: #f8fafc; --muted: #94a3b8; --green: #10b981;
-      --red: #ef4444; --blue: #38bdf8; --amber: #f59e0b;
+      --bg: #060a14;
+      --card: #0d1526;
+      --card-inner: #080e1c;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #6366f1;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 44%),
+        radial-gradient(circle at 88% 0%, rgba(99, 102, 241, 0.16), transparent 44%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+    }
+
     .hidden { display: none !important; }
 
     /* LOGIN */
-    #vista-login { max-width: 360px; margin: 12vh auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
-    #vista-login h1 { font-size: 1.4rem; margin-bottom: 6px; text-align: center; }
-    #vista-login p { color: var(--muted); font-size: 0.9rem; text-align: center; margin-bottom: 20px; }
+    #vista-login {
+      max-width: 390px;
+      margin: 12vh auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 26px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .login-head { text-align: center; margin-bottom: 22px; }
+    #vista-login h1 { font-size: 1.45rem; font-weight: 800; margin: 12px 0 6px; letter-spacing: -0.02em; }
+    #vista-login p { color: var(--muted); font-size: 0.88rem; }
 
     /* PANEL */
-    #vista-admin { max-width: 1050px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
-    .tab-btn { padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-weight: 600; }
-    .tab-btn.active { border-color: var(--green); color: var(--green); }
+    #vista-admin { max-width: 1080px; margin: 0 auto; }
 
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
-    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--blue); }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
 
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
-    input, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); font-size: 0.92rem; }
-    input[type="checkbox"] { width: auto; transform: scale(1.2); margin-right: 6px; }
-    .check-wrap { display: flex; align-items: center; padding: 10px 0; font-size: 0.88rem; color: var(--muted); }
+    .header-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
-    .btn { padding: 10px 14px; border: none; border-radius: 8px; background: var(--green); color: #022c22; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
-    .btn-sec { padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px; background: #0f172a; color: var(--text); cursor: pointer; font-size: 0.8rem; }
-    .btn-sec:hover { border-color: var(--blue); }
-    .btn-warn { border-color: var(--amber); color: var(--amber); }
-    .btn-danger { border-color: var(--red); color: #fca5a5; }
-    .btn-ok { border-color: var(--green); color: var(--green); }
+    .header-title h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-title span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: var(--border-hover); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(99, 102, 241, 0.18) 100%);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.65);
+    }
+
+    .card h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      transform: scale(1.15);
+      margin-right: 8px;
+      accent-color: var(--cyan);
+    }
+
+    .check-wrap {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 18px -8px rgba(99, 102, 241, 0.55);
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: scale(0.99); }
+
+    .btn-sec {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-sec:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-cyan { border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.1); color: var(--cyan); }
+    .btn-cyan:hover { background: rgba(56, 189, 248, 0.2); }
+    .btn-warn { border-color: rgba(245, 158, 11, 0.4); color: #fbbf24; }
+    .btn-warn:hover { background: rgba(245, 158, 11, 0.12); border-color: #fbbf24; color: #fde68a; }
+    .btn-danger { border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.14); border-color: #f87171; color: #fecaca; }
+    .btn-ok { border-color: rgba(34, 197, 94, 0.4); color: #4ade80; }
+    .btn-ok:hover { background: rgba(34, 197, 94, 0.14); border-color: #4ade80; color: #86efac; }
 
     .lista { display: flex; flex-direction: column; gap: 12px; }
-    .item { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .item-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .item-meta { font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .item {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.2s ease;
+    }
+
+    .item:hover { border-color: rgba(56, 189, 248, 0.3); }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .item-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .item-meta strong { color: var(--text); }
+
     .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
-    .b-ok { background: rgba(16,185,129,0.2); color: #6ee7b7; }
-    .b-off { background: rgba(239,68,68,0.2); color: #fca5a5; }
-    .b-app { background: rgba(56,189,248,0.18); color: var(--blue); }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
 
-    #toast { position: fixed; bottom: 20px; right: 20px; background: var(--green); color: #022c22; padding: 10px 16px; border-radius: 10px; font-weight: 700; display: none; z-index: 99; }
-    .err { color: #fca5a5; font-size: 0.86rem; margin-bottom: 10px; text-align: center; }
+    .b-ok { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: #4ade80; }
+    .b-off { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; }
+    .b-app { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28); color: var(--cyan); }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--card);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.75);
+      display: none;
+      z-index: 99;
+    }
+
+    .err {
+      color: #fca5a5;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
 
   <section id="vista-login">
-    <h1>Panel Admin</h1>
-    <p>Control central de clientes, paquetes y suscripciones</p>
+    <div class="login-head">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>Vicsan Tech</span>
+      </div>
+      <h1>Control Central</h1>
+      <p>Clientes, paquetes y suscripciones</p>
+    </div>
     <div id="login-err" class="err"></div>
     <form id="form-login">
       <label for="input-clave">Clave maestra</label>
-      <input id="input-clave" type="password" placeholder="••••••••" required style="margin-bottom:14px;" />
-      <button class="btn" style="width:100%;" type="submit">Ingresar</button>
+      <input id="input-clave" type="password" placeholder="••••••••" required style="margin-bottom:16px;" />
+      <button class="btn" style="width:100%;" type="submit">Ingresar al Panel</button>
     </form>
   </section>
 
   <main id="vista-admin" class="hidden">
     <header>
-      <div>
-        <h1 style="font-size:1.35rem;">Control Central de Microapps</h1>
-        <span style="font-size:0.82rem; color:var(--muted);">Clientes, suscripciones y combos Wompi</span>
+      <div class="header-title">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h1>Control Central de MicroApps</h1>
+          <span class="brand-pill"><span class="brand-dot"></span>Vicsan Tech</span>
+        </div>
+        <span>Gestión de comercios, renovaciones y paquetes Wompi</span>
       </div>
       <div class="acciones">
+        <a class="btn-sec btn-cyan" href="https://dashboard-microapps.vercel.app" target="_blank" rel="noopener">Dashboard ↗</a>
+        <a class="btn-sec" href="https://vicsanheaven-ctrl.github.io/vicsan-tech/" target="_blank" rel="noopener">Vitrina ↗</a>
         <button class="btn-sec" onclick="cargarDatos()">↻ Actualizar</button>
         <button class="btn-sec btn-danger" onclick="salir()">Salir</button>
       </div>
@@ -98,7 +367,7 @@
           <div><label>PIN de caja</label><input id="c-pin" placeholder="Ej: 4567" required /></div>
           <div><label>Plan / Paquete</label><select id="c-paquete" required></select></div>
           <div><label>Días iniciales</label><input id="c-dias" type="number" value="30" min="1" required /></div>
-          <div class="check-wrap"><input id="c-total" type="checkbox" checked /> Mostrar total día</div>
+          <label class="check-wrap"><input id="c-total" type="checkbox" checked /> Mostrar total día</label>
           <button class="btn" type="submit">Crear Comercio</button>
         </form>
       </div>
@@ -114,11 +383,11 @@
       <div class="card">
         <h2>+ Nuevo Paquete o Combo</h2>
         <form id="form-paquete" class="grid-form">
-          <div><label>Código único</label><input id="p-codigo" placeholder="Ej: COMBO-SPA" required /></div>
-          <div><label>Nombre visible</label><input id="p-nombre" placeholder="Ej: Combo Spa (M-07 + Spa)" required /></div>
+          <div><label>Código único</label><input id="p-codigo" placeholder="Ej: COMBO-NAILS" required /></div>
+          <div><label>Nombre visible</label><input id="p-nombre" placeholder="Ej: Combo NailsFlow + AvisoPago" required /></div>
           <div><label>Precio COP</label><input id="p-precio" type="number" placeholder="75000" min="1000" required /></div>
           <div><label>Días duración</label><input id="p-dias" type="number" value="30" min="1" required /></div>
-          <div><label>Apps (separadas por coma)</label><input id="p-apps" placeholder="M-07, M-09" required /></div>
+          <div><label>Apps internas (separadas por coma)</label><input id="p-apps" placeholder="alerta_pagos, spa_unas" required /></div>
           <button class="btn" type="submit">Crear Paquete</button>
         </form>
       </div>
@@ -135,18 +404,46 @@
   <script>
     const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
     const SUPABASE_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
-    const BASE_URL = "https://vicsanheaven-ctrl.github.io/m07-alerta-pagos";
+    const CAJA_BASE_URL = "https://vicsanheaven-ctrl.github.io/m07-alerta-pagos";
+    const PAGO_BASE_URL = "https://vicsanheaven-ctrl.github.io/vicsan-tech";
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const NOMBRES_COMERCIALES = {
+      alerta_pagos: "AvisoPago",
+      "m-07": "AvisoPago",
+      m07: "AvisoPago",
+      control_gastos: "AlDía",
+      "control:gastos": "AlDía",
+      confecciones: "ModistApp",
+      spa_unas: "NailsFlow",
+      barberia: "Futbarber",
+      gimnasio: "CoachFitPRO",
+      lavadero: "Lavadero de Autos",
+      veterinaria: "Veterinarias",
+      acuarela: "ACUARELA"
+    };
 
     let claveAdmin = "";
     let comercios = [];
     let paquetes = [];
 
+    function nombreLimpioApp(key) {
+      const k = String(key || "").trim().toLowerCase();
+      return NOMBRES_COMERCIALES[k] || key;
+    }
+
+    function nombreLimpioPlan(nombre) {
+      if (!nombre) return "Sin plan";
+      if (/alerta instant/i.test(nombre)) return "AvisoPago Mensual";
+      return nombre;
+    }
+
     function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
-      setTimeout(() => (el.style.display = "none"), 2200);
+      clearTimeout(window._t);
+      window._t = setTimeout(() => (el.style.display = "none"), 2400);
     }
 
     function copiar(texto, label) {
@@ -194,7 +491,7 @@
     function renderSelectPaquetes() {
       const sel = document.getElementById("c-paquete");
       sel.innerHTML = paquetes.filter(p => p.activo).map(p =>
-        `<option value="${p.id}">${p.nombre} (${formatearCOP(p.precio_cop)})</option>`
+        `<option value="${p.id}">${nombreLimpioPlan(p.nombre)} (${formatearCOP(p.precio_cop)})</option>`
       ).join("");
     }
 
@@ -205,29 +502,29 @@
 
       cont.innerHTML = comercios.map(c => {
         const vencido = !c.fecha_vencimiento || c.fecha_vencimiento < hoy;
-        const linkCaja = `${BASE_URL}/?tienda=${c.slug}`;
-        const linkPago = `${BASE_URL}/pagar.html?tienda=${c.slug}`;
+        const linkCaja = `${CAJA_BASE_URL}/?tienda=${c.slug}`;
+        const linkPago = `${PAGO_BASE_URL}/pagar.html?tienda=${c.slug}`;
         return `
           <div class="item">
             <div class="item-top">
               <div>
-                <strong>${c.nombre}</strong>
-                <span style="color:var(--muted); font-size:0.85rem;"> (${c.slug})</span>
+                <strong style="font-size:0.98rem;">${c.nombre}</strong>
+                <span style="color:var(--muted); font-size:0.84rem;"> (${c.slug})</span>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <span class="badge ${c.activo ? 'b-ok' : 'b-off'}">${c.activo ? 'ACTIVO' : 'PAUSADO'}</span>
                 <span class="badge ${vencido ? 'b-off' : 'b-ok'}">${vencido ? 'VENCIDO' : 'VENCE: ' + c.fecha_vencimiento}</span>
               </div>
             </div>
             <div class="item-meta">
-              <span>Plan: <strong>${c.paquete_nombre || 'Sin plan'}</strong></span>
+              <span>Plan: <strong>${nombreLimpioPlan(c.paquete_nombre)}</strong></span>
               <span>PIN: <strong>${c.pin_caja}</strong></span>
               <span>Total día: <strong>${c.mostrar_total_dia ? 'Sí' : 'No'}</strong></span>
             </div>
             <div class="acciones">
               <button class="btn-sec" onclick="copiar('${linkCaja}', 'Link Monitor')">📋 Link Caja</button>
-              <button class="btn-sec" onclick="copiar('${linkPago}', 'Link de Pago')">💳 Link Pago</button>
-              <button class="btn-sec" onclick="copiar('${c.webhook_token}', 'Token MacroDroid')">🔑 Token</button>
+              <button class="btn-sec btn-cyan" onclick="copiar('${linkPago}', 'Link de Pago Vicsan Tech')">💳 Link Pago</button>
+              <button class="btn-sec" onclick="copiar('${c.webhook_token}', 'Token Nexo Sync')">🔑 Token</button>
               <button class="btn-sec btn-ok" onclick="renovarManual('${c.id}')">+30 días</button>
               <button class="btn-sec btn-warn" onclick="cambiarPin('${c.id}')">Cambiar PIN</button>
               <button class="btn-sec ${c.activo ? 'btn-danger' : 'btn-ok'}" onclick="toggleComercio('${c.id}')">
@@ -245,14 +542,14 @@
         <div class="item">
           <div class="item-top">
             <div>
-              <strong>${p.nombre}</strong>
-              <span style="color:var(--muted); font-size:0.85rem;"> (${p.codigo})</span>
+              <strong style="font-size:0.98rem;">${nombreLimpioPlan(p.nombre)}</strong>
+              <span style="color:var(--muted); font-size:0.82rem;"> (${p.codigo})</span>
             </div>
-            <span class="badge ${p.activo ? 'b-ok' : 'b-off'}">${p.activo ? 'VISIBLE EN PAGAR.HTML' : 'OCULTO'}</span>
+            <span class="badge ${p.activo ? 'b-ok' : 'b-off'}">${p.activo ? 'VISIBLE EN PORTAL' : 'OCULTO'}</span>
           </div>
           <div class="item-meta">
-            <span>Precio: <strong>${formatearCOP(p.precio_cop)}</strong> / ${p.dias_duracion} días</span>
-            <span>Apps: ${(p.apps || []).map(a => `<span class="badge b-app">${a}</span>`).join(" ")}</span>
+            <span>Precio: <strong style="color:#4ade80;">${formatearCOP(p.precio_cop)}</strong> / ${p.dias_duracion} días</span>
+            <span>Apps: ${(p.apps || []).map(a => `<span class="badge b-app">${nombreLimpioApp(a)}</span>`).join(" ")}</span>
           </div>
           <div class="acciones">
             <button class="btn-sec ${p.activo ? 'btn-danger' : 'btn-ok'}" onclick="togglePaquete('${p.id}', ${!p.activo})">
