@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prueba Gratis 5 Días — AvisoPago</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#0F172A" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --border: #1F2937;
+      --primary: #10B981;
+      --primary-bright: #22C55E;
+      --danger: #EF4444;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132238 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: grid;
+      place-items: center;
+    }
+
+    .back-link {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .back-link:hover { color: var(--primary-bright); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid #26334D;
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: var(--primary-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #E2E8F0;
+      margin-bottom: 6px;
+    }
+
+    label span {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    input {
+      width: 100%;
+      background: #0B1222;
+      border: 1px solid #334155;
+      border-radius: 11px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: var(--primary-bright); }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #052E16;
+      margin-top: 6px;
+    }
+
+    .btn-primary:hover { background: var(--primary-bright); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid #334155;
+    }
+
+    .btn-secondary:hover { border-color: var(--primary-bright); }
+
+    .error-box {
+      display: none;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    /* Vista de éxito */
+    #success-view { display: none; }
+
+    .data-box {
+      background: #0B1222;
+      border: 1px solid #26334D;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .data-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .data-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .data-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-bright);
+      word-break: break-all;
+    }
+
+    .btn-mini {
+      background: #1E293B;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-mini:hover { border-color: var(--primary-bright); color: var(--primary-bright); }
+
+    .nexo-note {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.84rem;
+      color: #D1FAE5;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="landing.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20" />
+            <path d="M15.5 6.5c0-1.6-1.6-2.5-3.5-2.5S8.5 5 8.5 6.8c0 3.7 7 2.4 7 6.4 0 1.8-1.6 2.8-3.5 2.8s-3.5-1-3.5-2.6" />
+            <path d="M4.5 9a5 5 0 0 0 0 6" opacity="0.85" />
+            <path d="M19.5 9a5 5 0 0 1 0 6" opacity="0.85" />
+          </svg>
+        </span>
+        AvisoPago
+      </a>
+      <a href="landing.html" class="back-link">← Volver al inicio</a>
+    </div>
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <div class="card" id="form-view">
+      <span class="badge">5 DÍAS GRATIS • SIN TARJETA</span>
+      <h1>Activa tu Monitor de Caja hoy mismo</h1>
+      <p class="subtitle">Prueba AvisoPago durante 5 días completos en tu negocio. Al terminar, eliges el plan mensual ($40.000) o trimestral ($105.000).</p>
+
+      <div class="error-box" id="error-box"></div>
+
+      <form id="trial-form">
+        <div class="form-group">
+          <label for="negocio">Nombre de tu negocio *</label>
+          <input type="text" id="negocio" placeholder="Ej. Minimercado La 14" required minlength="3" />
+        </div>
+
+        <div class="form-group">
+          <label for="slug">Código único de tienda * <span>(sin espacios)</span></label>
+          <input type="text" id="slug" placeholder="ej. minimercado-la-14" required minlength="3" />
+          <div class="hint">Este código irá en el enlace de tu caja.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="pin">Crea tu PIN de Caja * <span>(4 a 6 números)</span></label>
+          <input type="tel" id="pin" placeholder="Ej. 2580" required minlength="4" maxlength="6" pattern="[0-9]{4,6}" />
+          <div class="hint">Con este PIN tus empleados abren el monitor sin ver tus cuentas bancarias.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="propietario">Tu nombre <span>(opcional)</span></label>
+          <input type="text" id="propietario" placeholder="Ej. Carlos Gómez" />
+        </div>
+
+        <div class="form-group">
+          <label for="whatsapp">WhatsApp <span>(para enviarte soporte y recordatorio)</span></label>
+          <input type="tel" id="whatsapp" placeholder="Ej. 3101234567" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico <span>(opcional)</span></label>
+          <input type="email" id="email" placeholder="tucorreo@gmail.com" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-submit">Comenzar mis 5 días gratis →</button>
+      </form>
+    </div>
+
+    <!-- PANTALLA DE ACTIVACIÓN EXITOSA -->
+    <div class="card" id="success-view">
+      <span class="badge">✓ PRUEBA ACTIVA POR 5 DÍAS</span>
+      <h1>¡Tu tienda ya está lista!</h1>
+      <p class="subtitle">Guarda estos datos. Tu prueba gratuita vence el <strong id="res-vence" style="color:#F8FAFC;"></strong>.</p>
+
+      <div class="data-box">
+        <div class="data-label">1. Enlace de tu Monitor de Caja (PC, Tablet o Celular)</div>
+        <div class="data-row">
+          <div class="data-value" id="res-url"></div>
+          <button type="button" class="btn-mini" onclick="copiarTexto('res-url', this)">Copiar</button>
+        </div>
+      </div>
+
+      <div class="data-box">
+        <div class="data-label">2. Código de tienda y PIN de acceso</div>
+        <div class="data-row">
+          <div class="data-value" id="res-credenciales"></div>
+          <button type="button" class="btn-mini" onclick="copiarTexto('res-credenciales', this)">Copiar</button>
+        </div>
+      </div>
+
+      <div class="data-box">
+        <div class="data-label">3. Token para la App Android (Nexo Sync)</div>
+        <div class="data-row">
+          <div class="data-value" id="res-token"></div>
+          <button type="button" class="btn-mini" onclick="copiarTexto('res-token', this)">Copiar</button>
+        </div>
+      </div>
+
+      <div class="nexo-note">
+        📱 <strong>Para que suene con la pantalla apagada:</strong> Abre la app <strong>Nexo Sync</strong> en el celular Android donde recibes tus pagos, pega el <strong>Token</strong> de arriba y activa Nequi, Daviplata o Bancolombia.
+      </div>
+
+      <a id="btn-abrir-monitor" href="index.html" class="btn btn-primary" style="margin-bottom:10px;">Abrir mi Monitor de Caja ahora →</a>
+      <a id="btn-wa-ayuda" href="#" target="_blank" rel="noopener" class="btn btn-secondary">Pedir ayuda por WhatsApp para instalar Nexo Sync</a>
+    </div>
+  </div>
+
+  <script>
+    // === PEGA AQUÍ TU ANON PUBLIC KEY DE SUPABASE (Project Settings > API) ===
+    const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
+    const WHATSAPP_SOPORTE = "573143956205";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const inputNegocio = document.getElementById("negocio");
+    const inputSlug = document.getElementById("slug");
+    let slugEditadoManual = false;
+
+    inputSlug.addEventListener("input", () => {
+      slugEditadoManual = true;
+      inputSlug.value = inputSlug.value
+        .toLowerCase()
+        .replace(/[^a-z0-9-]/g, "");
+    });
+
+    inputNegocio.addEventListener("input", () => {
+      if (slugEditadoManual) return;
+      inputSlug.value = inputNegocio.value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    });
+
+    function mostrarError(msg) {
+      const box = document.getElementById("error-box");
+      box.textContent = msg;
+      box.style.display = "block";
+    }
+
+    function copiarTexto(elementId, btn) {
+      const texto = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(texto);
+      const original = btn.textContent;
+      btn.textContent = "✓ Copiado";
+      setTimeout(() => (btn.textContent = original), 2000);
+    }
+
+    document.getElementById("trial-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("error-box").style.display = "none";
+
+      if (SUPABASE_ANON_KEY.startsWith("sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU")) {
+        mostrarError("Falta configurar SUPABASE_ANON_KEY en registro.html.");
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit");
+      btn.disabled = true;
+      btn.textContent = "Creando tu tienda...";
+
+      try {
+        const { data, error } = await sb.rpc("registrar_prueba_gratis", {
+          p_nombre_negocio: inputNegocio.value.trim(),
+          p_slug: inputSlug.value.trim(),
+          p_pin: document.getElementById("pin").value.trim(),
+          p_propietario: document.getElementById("propietario").value.trim(),
+          p_whatsapp: document.getElementById("whatsapp").value.trim(),
+          p_email: document.getElementById("email").value.trim()
+        });
+
+        if (error) throw new Error(error.message);
+        if (!data || !data.ok) {
+          mostrarError(data?.error || "No se pudo crear la prueba gratuita.");
+          btn.disabled = false;
+          btn.textContent = "Comenzar mis 5 días gratis →";
+          return;
+        }
+
+        const monitorUrl = `https://vicsanheaven-ctrl.github.io/m07-alerta-pagos/?tienda=${encodeURIComponent(data.slug)}`;
+        document.getElementById("res-vence").textContent = data.fecha_vencimiento;
+        document.getElementById("res-url").textContent = monitorUrl;
+        document.getElementById("res-credenciales").textContent = `Tienda: ${data.slug} | PIN: ${data.pin}`;
+        document.getElementById("res-token").textContent = data.bridge_token;
+        document.getElementById("btn-abrir-monitor").href = monitorUrl;
+
+        const msgWa = `Hola, acabo de activar mis 5 días gratis en AvisoPago para "${data.nombre}" (código: ${data.slug}) y necesito el enlace de la app Nexo Sync.`;
+        document.getElementById("btn-wa-ayuda").href = `https://wa.me/${WHATSAPP_SOPORTE}?text=${encodeURIComponent(msgWa)}`;
+
+        document.getElementById("form-view").style.display = "none";
+        document.getElementById("success-view").style.display = "block";
+      } catch (err) {
+        mostrarError("Error de conexión: " + err.message);
+        btn.disabled = false;
+        btn.textContent = "Comenzar mis 5 días gratis →";
+      }
+    });
+  </script>
+</body>
+</html>
