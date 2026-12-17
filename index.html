@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitor de Pagos Recibidos</title>
+  <title>AvisoPago — Monitor de Pagos</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
   <meta name="theme-color" content="#0F172A" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -50,14 +51,23 @@
     .login-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 32px 24px;
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     }
 
-    .login-card h1 { font-size: 1.5rem; margin-bottom: 6px; text-align: center; }
+    .login-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      display: block;
+      margin: 0 auto 14px;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+    }
+
+    .login-card h1 { font-size: 1.55rem; margin-bottom: 6px; text-align: center; letter-spacing: -0.02em; }
     .login-card p { color: var(--muted); font-size: 0.9rem; text-align: center; margin-bottom: 24px; }
 
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
@@ -94,20 +104,45 @@
     .error-msg {
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 12px;
-      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 14px;
+      border-radius: 12px;
       font-size: 0.88rem;
       margin-bottom: 16px;
       display: none;
       text-align: center;
+      line-height: 1.45;
     }
 
     .btn-renovar-login {
-      margin-top: 10px;
-      padding: 10px 14px;
+      margin-top: 12px;
+      padding: 11px 14px;
       font-size: 0.92rem;
     }
+
+    .link-wa-error {
+      display: inline-block;
+      margin-top: 10px;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      text-decoration: underline;
+    }
+
+    .login-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .login-footer a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .login-footer a:hover { text-decoration: underline; }
 
     /* MONITOR */
     #vista-monitor {
@@ -125,17 +160,31 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
-    .tienda-info h2 { font-size: 1.35rem; }
+    .tienda-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .tienda-info h2 { font-size: 1.3rem; line-height: 1.2; }
     .meta-header {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-top: 4px;
     }
     .estado-vivo {
@@ -157,12 +206,18 @@
       color: var(--muted);
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
     }
     .plan-vence.por-vencer {
       color: var(--amber);
       border-color: var(--amber);
+    }
+    .plan-vence.prueba {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+      font-weight: 600;
     }
     @keyframes pulso {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -181,7 +236,42 @@
       text-decoration: none;
     }
     .btn-sec.activo { border-color: var(--green); color: var(--green); }
-    .btn-sec.renovar { border-color: var(--amber); color: var(--amber); }
+    .btn-sec.renovar { border-color: var(--amber); color: var(--amber); font-weight: 600; }
+
+    /* BANNER PRUEBA / POR VENCER */
+    .banner-plan {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #ecfdf5;
+    }
+    .banner-plan.urgente {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--amber);
+      color: #fef3c7;
+    }
+    .btn-banner-plan {
+      background: var(--green);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .banner-plan.urgente .btn-banner-plan {
+      background: var(--amber);
+      color: #111827;
+    }
 
     /* RESUMEN */
     .resumen {
@@ -281,7 +371,8 @@
   <!-- PANTALLA DE INGRESO -->
   <section id="vista-login">
     <div class="login-card">
-      <h1>Monitor de Pagos</h1>
+      <img src="icon-192.png" alt="AvisoPago" class="login-logo" />
+      <h1>AvisoPago</h1>
       <p>Ingresa el código de tu tienda y el PIN de caja</p>
 
       <div id="login-error" class="error-msg"></div>
@@ -295,20 +386,27 @@
 
         <button id="btn-entrar" class="btn" type="submit">Activar Monitor</button>
       </form>
+
+      <div class="login-footer">
+        ¿Aún no tienes tienda? <a href="registro.html">Prueba 5 días gratis →</a>
+      </div>
     </div>
   </section>
 
   <!-- PANTALLA DEL MONITOR EN VIVO -->
   <main id="vista-monitor">
     <header>
-      <div class="tienda-info">
-        <h2 id="nombre-comercio">Tienda</h2>
-        <div class="meta-header">
-          <div class="estado-vivo">
-            <span class="punto-vivo"></span>
-            <span id="texto-estado">Conectado en tiempo real</span>
+      <div class="tienda-wrap">
+        <img src="icon-192.png" alt="AvisoPago" class="header-logo" />
+        <div class="tienda-info">
+          <h2 id="nombre-comercio">Tienda</h2>
+          <div class="meta-header">
+            <div class="estado-vivo">
+              <span class="punto-vivo"></span>
+              <span id="texto-estado">Conectado en tiempo real</span>
+            </div>
+            <span id="badge-vencimiento" class="plan-vence" style="display:none;"></span>
           </div>
-          <span id="badge-vencimiento" class="plan-vence" style="display:none;"></span>
         </div>
       </div>
 
@@ -320,6 +418,11 @@
         <button id="btn-salir" class="btn-sec" type="button">Salir</button>
       </div>
     </header>
+
+    <div id="banner-plan" class="banner-plan">
+      <span id="texto-banner-plan"></span>
+      <a id="btn-banner-plan" class="btn-banner-plan" href="./pagar.html" target="_blank">Activar Plan →</a>
+    </div>
 
     <section class="resumen">
       <div class="stat-card">
@@ -346,6 +449,7 @@
     // === CONFIGURACIÓN DE SUPABASE ===
     const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
     const SUPABASE_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
+    const WHATSAPP_SOPORTE = "573143956205";
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     // === ESTADO ===
@@ -357,6 +461,15 @@
     let audioCtx = null;
 
     // === UTILIDADES ===
+    function escaparHtml(texto) {
+      return String(texto ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function formatearCOP(valor) {
       return new Intl.NumberFormat("es-CO", {
         style: "currency",
@@ -383,7 +496,10 @@
     }
 
     function claseBanco(plataforma) {
-      return String(plataforma || "Otro").trim().replace(/\s+/g, "-");
+      return String(plataforma || "Otro")
+        .trim()
+        .replace(/[^a-zA-Z0-9\s-]/g, "")
+        .replace(/\s+/g, "-");
     }
 
     function reproducirCampana() {
@@ -467,15 +583,75 @@
       lista.innerHTML = pagosHoy.map((p) => `
         <div class="pago-item">
           <div class="pago-izq">
-            <div class="pago-remitente">${p.remitente}</div>
+            <div class="pago-remitente">${escaparHtml(p.remitente)}</div>
             <div class="pago-meta">
-              <span class="badge badge-${claseBanco(p.plataforma)}">${p.plataforma}</span>
+              <span class="badge badge-${claseBanco(p.plataforma)}">${escaparHtml(p.plataforma)}</span>
               <span>${formatearHoraColombia(p.fecha_hora)}</span>
             </div>
           </div>
           <div class="pago-monto">${formatearCOP(p.monto)}</div>
         </div>
       `).join("");
+    }
+
+    function actualizarEstadoSuscripcion(suscripcion, slug) {
+      const urlPago = `./pagar.html?tienda=${encodeURIComponent(slug)}`;
+      const btnHeader = document.getElementById("btn-renovar-header");
+      const badgeVence = document.getElementById("badge-vencimiento");
+      const bannerPlan = document.getElementById("banner-plan");
+      const textoBanner = document.getElementById("texto-banner-plan");
+      const btnBanner = document.getElementById("btn-banner-plan");
+
+      btnHeader.href = urlPago;
+      btnBanner.href = urlPago;
+
+      const fechaVence = suscripcion?.fecha_vencimiento || comercioActual?.fecha_vencimiento || null;
+      const esPrueba = Boolean(suscripcion?.es_prueba);
+      const dias = typeof suscripcion?.dias_restantes === "number"
+        ? suscripcion.dias_restantes
+        : (fechaVence ? diasRestantes(fechaVence) : null);
+
+      btnHeader.textContent = esPrueba ? "⚡ Activar Plan" : "💳 Renovar";
+
+      if (!fechaVence || dias === null) {
+        badgeVence.style.display = "none";
+        bannerPlan.style.display = "none";
+        return;
+      }
+
+      badgeVence.classList.remove("por-vencer", "prueba");
+
+      if (esPrueba) {
+        badgeVence.textContent = dias === 0
+          ? `Prueba gratis · vence hoy`
+          : `Prueba gratis · ${dias} día${dias === 1 ? "" : "s"}`;
+        badgeVence.classList.add(dias <= 1 ? "por-vencer" : "prueba");
+        badgeVence.style.display = "inline-block";
+
+        textoBanner.textContent = dias === 0
+          ? `⚠️ Hoy termina tu prueba gratis (${fechaVence}). Activa tu plan para no interrumpir los avisos.`
+          : `🎁 Prueba gratis activa: te ${dias === 1 ? "queda 1 día" : `quedan ${dias} días`} (vence el ${fechaVence}).`;
+        btnBanner.textContent = "Activar Plan →";
+        bannerPlan.classList.toggle("urgente", dias <= 1);
+        bannerPlan.style.display = "flex";
+      } else if (dias <= 5) {
+        badgeVence.textContent = dias === 0
+          ? `⚠️ Vence hoy (${fechaVence})`
+          : `⚠️ Vence en ${dias} día${dias === 1 ? "" : "s"} (${fechaVence})`;
+        badgeVence.classList.add("por-vencer");
+        badgeVence.style.display = "inline-block";
+
+        textoBanner.textContent = dias === 0
+          ? `⚠️ Tu plan vence hoy (${fechaVence}). Renueva ahora para continuar recibiendo alertas.`
+          : `⚠️ Tu plan vence en ${dias} día${dias === 1 ? "" : "s"} (${fechaVence}).`;
+        btnBanner.textContent = "Renovar ahora →";
+        bannerPlan.classList.add("urgente");
+        bannerPlan.style.display = "flex";
+      } else {
+        badgeVence.textContent = `Plan activo · vence ${fechaVence}`;
+        badgeVence.style.display = "inline-block";
+        bannerPlan.style.display = "none";
+      }
     }
 
     function suscribirRealtime(comercioId) {
@@ -540,16 +716,26 @@
 
       if (error || !data?.ok) {
         const msg = data?.error || error?.message || "No se pudo iniciar sesión";
-        const requiereRenovar = /vencida|no incluye|suspendida/i.test(msg);
+        const requiereRenovar = Boolean(data?.vencida) || /vencid[ao]|expirad[ao]|no incluye|suspendid[ao]/i.test(msg);
 
         errorBox.textContent = msg;
         if (requiereRenovar && slug) {
           const linkPago = document.createElement("a");
           linkPago.href = `./pagar.html?tienda=${encodeURIComponent(slug)}`;
           linkPago.className = "btn btn-renovar-login";
-          linkPago.textContent = "💳 Renovar Plan Ahora →";
+          linkPago.textContent = "⚡ Activar / Renovar Plan →";
           errorBox.appendChild(document.createElement("br"));
           errorBox.appendChild(linkPago);
+
+          const linkWa = document.createElement("a");
+          const msgWa = `Hola, quiero activar o renovar mi plan de AvisoPago para la tienda "${slug}".`;
+          linkWa.href = `https://wa.me/${WHATSAPP_SOPORTE}?text=${encodeURIComponent(msgWa)}`;
+          linkWa.target = "_blank";
+          linkWa.rel = "noopener";
+          linkWa.className = "link-wa-error";
+          linkWa.textContent = "¿Necesitas ayuda? Escríbenos por WhatsApp";
+          errorBox.appendChild(document.createElement("br"));
+          errorBox.appendChild(linkWa);
         }
         errorBox.style.display = "block";
         return;
@@ -560,19 +746,7 @@
       pagosHoy = Array.isArray(data.pagos) ? data.pagos : [];
 
       document.getElementById("nombre-comercio").textContent = comercioActual.nombre;
-      document.getElementById("btn-renovar-header").href = `./pagar.html?tienda=${encodeURIComponent(slugActual)}`;
-
-      const badgeVence = document.getElementById("badge-vencimiento");
-      if (comercioActual.fecha_vencimiento) {
-        const dias = diasRestantes(comercioActual.fecha_vencimiento);
-        badgeVence.textContent = dias <= 5
-          ? `⚠️ Vence en ${dias} día${dias === 1 ? "" : "s"} (${comercioActual.fecha_vencimiento})`
-          : `Vence: ${comercioActual.fecha_vencimiento}`;
-        badgeVence.classList.toggle("por-vencer", dias <= 5);
-        badgeVence.style.display = "inline-block";
-      } else {
-        badgeVence.style.display = "none";
-      }
+      actualizarEstadoSuscripcion(data.suscripcion, slugActual);
 
       document.getElementById("vista-login").style.display = "none";
       document.getElementById("vista-monitor").style.display = "block";
@@ -616,6 +790,7 @@
       slugActual = "";
       pagosHoy = [];
       document.getElementById("input-pin").value = "";
+      document.getElementById("banner-plan").style.display = "none";
       document.getElementById("vista-monitor").style.display = "none";
       document.getElementById("vista-login").style.display = "flex";
     });
