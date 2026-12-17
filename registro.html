@@ -393,11 +393,6 @@
       e.preventDefault();
       document.getElementById("error-box").style.display = "none";
 
-      if (SUPABASE_ANON_KEY.startsWith("sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU")) {
-        mostrarError("Falta configurar SUPABASE_ANON_KEY en registro.html.");
-        return;
-      }
-
       const btn = document.getElementById("btn-submit");
       btn.disabled = true;
       btn.textContent = "Creando tu tienda...";
