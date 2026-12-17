@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AvisoPago — Escucha cada pago al instante</title>
-  <meta name="description" content="Deja de pedir pantallazos. AvisoPago anuncia en voz alta cada transferencia real de Nequi, Daviplata y Bancolombia en menos de 2 segundos." />
+  <meta name="description" content="Prueba 5 días gratis. AvisoPago anuncia en voz alta cada transferencia real de Nequi, Daviplata y Bancolombia en menos de 2 segundos." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#0F172A" />
   <style>
     :root {
       --bg: #0F172A;
@@ -54,6 +57,7 @@
       align-items: center;
       justify-content: space-between;
       height: 68px;
+      gap: 12px;
     }
 
     .brand {
@@ -65,23 +69,23 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
+    .brand-logo {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      display: grid;
-      place-items: center;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
     }
 
     .nav-cta {
       background: var(--primary);
       color: #052E16;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 10px 18px;
+      font-size: 0.88rem;
+      padding: 10px 16px;
       border-radius: 10px;
+      white-space: nowrap;
       transition: background 0.2s, transform 0.15s;
     }
 
@@ -290,6 +294,28 @@
       margin-bottom: 14px;
     }
 
+    /* Trial Strip */
+    .trial-strip {
+      max-width: 780px;
+      margin: 0 auto 28px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    .trial-strip a {
+      color: var(--primary-bright);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
     /* Pricing */
     .pricing-grid {
       display: grid;
@@ -405,17 +431,10 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v20" />
-            <path d="M15.5 6.5c0-1.6-1.6-2.5-3.5-2.5S8.5 5 8.5 6.8c0 3.7 7 2.4 7 6.4 0 1.8-1.6 2.8-3.5 2.8s-3.5-1-3.5-2.6" />
-            <path d="M4.5 9a5 5 0 0 0 0 6" opacity="0.85" />
-            <path d="M19.5 9a5 5 0 0 1 0 6" opacity="0.85" />
-          </svg>
-        </span>
+        <img src="icon-192.png" alt="AvisoPago" class="brand-logo" />
         AvisoPago
       </a>
-      <a href="#planes" class="nav-cta">Activar ahora</a>
+      <a href="registro.html" class="nav-cta">Probar 5 días gratis</a>
     </div>
   </header>
 
@@ -423,16 +442,17 @@
     <!-- 1. HERO -->
     <section class="hero">
       <div class="container">
-        <div class="badge">Nequi • Daviplata • Bancolombia</div>
+        <div class="badge">5 días gratis sin tarjeta • Nequi • Daviplata • Bancolombia</div>
         <h1>Deja de pedir pantallazos. <span>Escucha cada pago</span> en tu caja al instante.</h1>
         <p><strong>AvisoPago</strong> anuncia en voz alta cada transferencia real apenas entra al celular del dueño, evitando estafas con comprobantes falsos y agilizando la fila en tu mostrador.</p>
 
         <div class="hero-actions">
-          <a href="#planes" class="btn btn-primary">Activar AvisoPago en mi negocio</a>
-          <a href="#como-funciona" class="btn btn-secondary">Ver cómo funciona</a>
+          <a href="registro.html" class="btn btn-primary">Probar 5 días gratis →</a>
+          <a href="#planes" class="btn btn-secondary">Ver planes y precios</a>
         </div>
 
         <div class="trust-bar">
+          <span>✓ 5 días gratis sin tarjeta</span>
           <span>✓ Sin datáfonos</span>
           <span>✓ Sin compartir claves bancarias</span>
           <span>✓ Funciona en PC, tablet o celular</span>
@@ -526,8 +546,13 @@
     <!-- 5. PLANES Y PAGO DIRECTO WOMPI -->
     <section id="planes">
       <div class="container">
-        <h2 class="section-title">Protege tu caja desde $1.160 pesos al día</h2>
-        <p class="section-sub">Paga en línea de forma segura con Wompi (Nequi, PSE, Bancolombia o tarjeta) y activa tu negocio hoy mismo.</p>
+        <h2 class="section-title">Protege tu caja desde $1.167 pesos al día</h2>
+        <p class="section-sub">Empieza con 5 días gratis y luego elige el plan que mejor se ajuste a tu negocio con pago seguro por Wompi.</p>
+
+        <div class="trial-strip">
+          <span>¿Quieres probarlo primero en tu caja sin pagar nada hoy?</span>
+          <a href="registro.html">Activar prueba gratis de 5 días →</a>
+        </div>
 
         <div class="pricing-grid">
           <div class="price-card">
@@ -562,7 +587,7 @@
           </div>
         </div>
 
-        <p class="wompi-note">🔒 Pagos procesados con seguridad por <strong>Wompi Bancolombia</strong>. ¿Dudas antes de pagar? <a id="link-whatsapp" href="#" target="_blank" rel="noopener" style="color:var(--primary-bright);text-decoration:underline;">Escríbenos por WhatsApp</a>.</p>
+        <p class="wompi-note">🔒 Pagos procesados con seguridad por <strong>Wompi Bancolombia</strong>. ¿Dudas antes de empezar? <a id="link-whatsapp" href="#" target="_blank" rel="noopener" style="color:var(--primary-bright);text-decoration:underline;">Escríbenos por WhatsApp</a>.</p>
       </div>
     </section>
 
@@ -572,6 +597,10 @@
         <h2 class="section-title">Preguntas frecuentes</h2>
         <p class="section-sub">Todo claro antes de activar tu monitor.</p>
         <div class="faq-list">
+          <details>
+            <summary>¿Cómo funcionan los 5 días gratis?</summary>
+            <p>Creas tu tienda en menos de un minuto sin ingresar tarjeta ni pagar nada. Recibes al instante el enlace de tu monitor y tu Token para Nexo Sync. Al finalizar los 5 días, decides si activas el plan mensual ($40.000) o trimestral ($105.000).</p>
+          </details>
           <details>
             <summary>¿Tengo que dar las claves de mi banco o Nequi?</summary>
             <p>No. AvisoPago nunca pide usuarios, contraseñas ni acceso a tus cuentas. Solo lee la notificación push que llega a tu celular Android cuando recibes dinero.</p>
@@ -596,7 +625,6 @@
   </footer>
 
   <script>
-    // === REEMPLAZA 573000000000 POR TU WHATSAPP REAL (con 57, sin + ni espacios) ===
     const WHATSAPP_NUMERO = "573143956205";
 
     document.getElementById("link-whatsapp").href =
